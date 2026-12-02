@@ -21,6 +21,8 @@
   --es-soft: #fdeee3;
   --fail: #be123c;
   --fail-soft: #fde8ec;
+  --alt: #2557d6;
+  --alt-soft: #e7eefc;
   --old: #8a5a12;
   --old-soft: #f6ecdc;
   --radius: 10px;
@@ -30,11 +32,11 @@
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
   --bg: #121820; --surface: #1b232d; --fg: #e8edf2; --muted: #98a6b5; --line: #2d3946;
   --accent: #6cb6e4; --accent-soft: #1d3345; --mark: #5a4a00; --stripe: #e6b800;
-  --std: #c79be3; --std-soft: #33243f; --el: #6fcf97; --el-soft: #1d3a2a; --es: #fb923c; --es-soft: #3d2616; --fail: #fb7185; --fail-soft: #3f1d26; --old: #e0b46a; --old-soft: #3a2c16; color-scheme: dark } }
+  --std: #c79be3; --std-soft: #33243f; --el: #6fcf97; --el-soft: #1d3a2a; --es: #fb923c; --es-soft: #3d2616; --fail: #fb7185; --fail-soft: #3f1d26; --alt: #7aa2ff; --alt-soft: #1d2b4c; --old: #e0b46a; --old-soft: #3a2c16; color-scheme: dark } }
 :root[data-theme="dark"] {
   --bg: #121820; --surface: #1b232d; --fg: #e8edf2; --muted: #98a6b5; --line: #2d3946;
   --accent: #6cb6e4; --accent-soft: #1d3345; --mark: #5a4a00; --stripe: #e6b800;
-  --std: #c79be3; --std-soft: #33243f; --el: #6fcf97; --el-soft: #1d3a2a; --es: #fb923c; --es-soft: #3d2616; --fail: #fb7185; --fail-soft: #3f1d26; --old: #e0b46a; --old-soft: #3a2c16; color-scheme: dark }
+  --std: #c79be3; --std-soft: #33243f; --el: #6fcf97; --el-soft: #1d3a2a; --es: #fb923c; --es-soft: #3d2616; --fail: #fb7185; --fail-soft: #3f1d26; --alt: #7aa2ff; --alt-soft: #1d2b4c; --old: #e0b46a; --old-soft: #3a2c16; color-scheme: dark }
 
 * { box-sizing: border-box }
 body { background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 15px; line-height: 1.55; margin: 0; padding-block: 0 48px; padding-inline: 16px }
@@ -118,6 +120,7 @@ header.top { position: relative; z-index: 5; background: var(--bg); padding-bloc
 .srcbar .chip { flex: 1 1 auto; border: 0; border-radius: 7px; padding: 6px 4px; font-size: clamp(12px, 3.4vw, 14px); white-space: nowrap; background: none; text-align: center }
 .srcbar .chip[aria-pressed="true"] { background: var(--accent); color: #fff }
 .srcbar .chip::before { width: 7px !important; height: 7px !important; margin-right: 4px !important }
+.srcbar .chip[aria-pressed="true"]::before { box-shadow: 0 0 0 1px rgba(255,255,255,.8) }
 /* 기준일·연도·인용문: 둘째 줄 */
 .optbar { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; align-items: center }
 .expand { font-size: 12.5px; color: var(--muted); margin-top: 8px; display: flex; gap: 6px; flex-wrap: wrap; align-items: center; min-height: 18px }
@@ -146,7 +149,7 @@ main { padding-top: 14px }
 .card.fail .badge { background: var(--fail) }
 .card.fail .num { font-size: 15px }
 .card.b22 .num, .card.b23 .num, .card.b24 .num { font-size: 15px }
-.chip[data-src="b22"]::before, .chip[data-src="b23"]::before, .chip[data-src="b24"]::before, .chip[data-src="std"]::before, .chip[data-src="fail"]::before { content: ""; display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; vertical-align: 1px }
+.chip[data-src="b22"]::before, .chip[data-src="b23"]::before, .chip[data-src="b24"]::before, .chip[data-src="std"]::before, .chip[data-src="fail"]::before, .chip[data-src="alt"]::before { content: ""; display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; vertical-align: 1px }
 .chip[data-src="b22"]::before { background: var(--el) }
 .chip[data-src="b23"]::before { background: var(--incline) }
 .toc h2.t-b23 { color: var(--incline); font-size: 16px; font-weight: 700 }
@@ -159,6 +162,7 @@ main { padding-top: 14px }
 .chip[data-src="b24"]::before { background: var(--es) }
 .chip[data-src="fail"]::before { background: var(--fail) }
 .chip[data-src="std"]::before { background: var(--std) }
+.chip[data-src="alt"]::before { background: var(--alt) }
 .card .meta { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; font-size: 12px; color: var(--muted); margin-bottom: 4px }
 .badge { font-size: 11px; font-weight: 600; padding: 1px 7px; border-radius: 5px; background: var(--accent-soft); color: var(--accent); letter-spacing: .02em }
 .card.old::before { background: var(--old) }
@@ -178,15 +182,15 @@ main { padding-top: 14px }
 .hbtn { font: inherit; font-size: 12px; color: var(--old); background: none; border: 1px solid var(--line); border-radius: 6px; padding: 1px 8px; cursor: pointer }
 .hbtn[aria-expanded="true"] { background: var(--old-soft); border-color: var(--old) }
 .meta .hbtn:first-of-type { margin-left: auto }
-.card.alt::before { width: 6px; background: var(--accent) }
+.card.alt::before { width: 6px; background: var(--alt) }
 .card.alt { padding-left: 18px }
-.card.alt .badge { padding: 3px 10px; font-size: 13.5px; color: #fff; background: var(--accent) }
+.card.alt .badge { padding: 3px 10px; font-size: 13.5px; color: var(--surface); background: var(--alt) }
 .alt-panel { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line) }
 .alt-content + .alt-content { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line) }
 .alt-content { word-break: keep-all; overflow-wrap: anywhere }
 .alt-content h3 { margin: 0 0 6px; font-size: 15px }
-.alt-content .gist { background: var(--accent-soft) }
-.alt-content .gist .tag { color: var(--accent) }
+.alt-content .gist { background: var(--alt-soft) }
+.alt-content .gist .tag { color: var(--alt) }
 .alt-picker, .alt-edition { font-size: 13px; line-height: 1.55 }
 .alt-picker { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; margin-bottom: 6px }
 .alt-picker select { font: inherit; color: var(--fg); background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 3px 4px; max-width: 100% }
@@ -296,8 +300,8 @@ main { padding-top: 14px }
 .edin { font: inherit; resize: vertical; width: 100%; box-sizing: border-box; padding: 6px 8px; border: 1px solid var(--accent); border-radius: 6px; background: var(--bg); color: var(--fg) }
 .edbtns .dbtn:first-child { margin-left: 0 }
 .toc h2 { font-size: 13px; color: var(--muted); font-weight: 600; letter-spacing: .03em; margin: 0 0 8px }
-.toc h2.t-b22, .toc h2.t-b24, .toc h2.t-std, .toc h2.t-fail { font-size: 16px; font-weight: 700; letter-spacing: 0 }
-.toc h2.t-b22 { color: var(--el) } .toc h2.t-b24 { color: var(--es) } .toc h2.t-std { color: var(--std) } .toc h2.t-fail { color: var(--fail) }
+.toc h2.t-b22, .toc h2.t-b24, .toc h2.t-std, .toc h2.t-fail, .toc h2.t-alt { font-size: 16px; font-weight: 700; letter-spacing: 0 }
+.toc h2.t-b22 { color: var(--el) } .toc h2.t-b24 { color: var(--es) } .toc h2.t-std { color: var(--std) } .toc h2.t-fail { color: var(--fail) } .toc h2.t-alt { color: var(--alt) }
 .toclist { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 6px }
 .tocitem { font: inherit; font-size: 14px; text-align: left; display: flex; justify-content: space-between; gap: 8px; align-items: baseline; padding: 9px 12px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); color: var(--fg); cursor: pointer; min-width: 0 }
 .tocitem span { min-width: 0; overflow-wrap: anywhere }
@@ -2090,7 +2094,7 @@ mark { background: var(--mark); color: inherit; border-radius: 2px; padding: 0 1
     // 키는 CSS 토큰명(--accent-soft → accentSoft). 일부만 넘겨도 된다. theme:'dark'|'light'로 강제 테마.
     setTheme(o) {
       const r = document.documentElement; o = o || {};
-      const map = { old: '--old', oldSoft: '--old-soft', bg: '--bg', surface: '--surface', fg: '--fg', muted: '--muted', line: '--line', accent: '--accent', accentSoft: '--accent-soft', mark: '--mark', stripe: '--stripe', std: '--std', stdSoft: '--std-soft', el: '--el', elSoft: '--el-soft', es: '--es', esSoft: '--es-soft', fail: '--fail', failSoft: '--fail-soft', fontBody: '--font-body', fontMono: '--font-mono' };
+      const map = { old: '--old', oldSoft: '--old-soft', bg: '--bg', surface: '--surface', fg: '--fg', muted: '--muted', line: '--line', accent: '--accent', accentSoft: '--accent-soft', mark: '--mark', stripe: '--stripe', std: '--std', stdSoft: '--std-soft', el: '--el', elSoft: '--el-soft', es: '--es', esSoft: '--es-soft', fail: '--fail', failSoft: '--fail-soft', alt: '--alt', altSoft: '--alt-soft', fontBody: '--font-body', fontMono: '--font-mono' };
       if (o.theme === 'dark' || o.theme === 'light') r.setAttribute('data-theme', o.theme);
       for (const k in map) if (o[k]) r.style.setProperty(map[k], o[k]);
       if (o.radius != null) r.style.setProperty('--radius', String(o.radius) + 'px');
