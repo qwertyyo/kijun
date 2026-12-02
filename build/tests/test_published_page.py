@@ -460,8 +460,8 @@ class PublishedPage(unittest.TestCase):
             '에스컬레이터 핸드레일 살균기 · 전기식', '에스컬레이터 핸드레일 살균기 · 자가발전식'})
 
     def test_all_toc_groups_using_published_html(self):
-        entries = {e['id']:e for src in ('b22','b23','b24','std','fail') for e in self.data[src]}
-        clauses = {e['id'] for src in ('b22','b23','b24') for e in self.data[src]}
+        entries = {e['id']:e for src in ('b22','b23','b24','b26','std','fail') for e in self.data[src]}
+        clauses = {e['id'] for src in ('b22','b23','b24','b26') for e in self.data[src]}
         legacy_clauses = {
             card_id: {f'{card_id}-annex1-{num}' for num in doc['clauses']}
             for card_id, doc in self.data.get('std_legacy_refs', {}).items()
@@ -530,7 +530,7 @@ class PublishedPage(unittest.TestCase):
                     self.assertTrue(set(card['assets'])&allowed,(card['id'],allowed))
                 seen.add(card['id'])
             self.page.locator('.vnav.top [data-totoc]').click()
-        self.assertEqual(len(seen),2462 + sum(bool(e['text'].strip() or e['id'] in self.data.get('incline_book', {})) for e in self.data['b23']))
+        self.assertEqual(len(seen),2462 + sum(bool(e['text'].strip() or e['id'] in self.data.get('incline_book', {})) for e in self.data['b23']) + sum(bool(e['text'].strip() or e['num'] in self.data.get('hist_b26', {})) for e in self.data['b26']))
         if os.environ.get('KIJUN_AUDIT_DIR'):
             output = Path(os.environ['KIJUN_AUDIT_DIR'])
             output.mkdir(parents=True,exist_ok=True)

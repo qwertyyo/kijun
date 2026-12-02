@@ -19,6 +19,8 @@
   --incline: #0f766e;
   --es: #c2410c;
   --es-soft: #fdeee3;
+  --vwhl: #0284c7;
+  --vwhl-soft: #e0f2fe;
   --fail: #be123c;
   --fail-soft: #fde8ec;
   --alt: #2557d6;
@@ -32,11 +34,11 @@
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
   --bg: #121820; --surface: #1b232d; --fg: #e8edf2; --muted: #98a6b5; --line: #2d3946;
   --accent: #6cb6e4; --accent-soft: #1d3345; --mark: #5a4a00; --stripe: #e6b800;
-  --std: #c79be3; --std-soft: #33243f; --el: #6fcf97; --el-soft: #1d3a2a; --es: #fb923c; --es-soft: #3d2616; --fail: #fb7185; --fail-soft: #3f1d26; --alt: #7aa2ff; --alt-soft: #1d2b4c; --old: #e0b46a; --old-soft: #3a2c16; color-scheme: dark } }
+  --std: #c79be3; --std-soft: #33243f; --el: #6fcf97; --el-soft: #1d3a2a; --es: #fb923c; --es-soft: #3d2616; --vwhl: #38bdf8; --vwhl-soft: #123146; --fail: #fb7185; --fail-soft: #3f1d26; --alt: #7aa2ff; --alt-soft: #1d2b4c; --old: #e0b46a; --old-soft: #3a2c16; color-scheme: dark } }
 :root[data-theme="dark"] {
   --bg: #121820; --surface: #1b232d; --fg: #e8edf2; --muted: #98a6b5; --line: #2d3946;
   --accent: #6cb6e4; --accent-soft: #1d3345; --mark: #5a4a00; --stripe: #e6b800;
-  --std: #c79be3; --std-soft: #33243f; --el: #6fcf97; --el-soft: #1d3a2a; --es: #fb923c; --es-soft: #3d2616; --fail: #fb7185; --fail-soft: #3f1d26; --alt: #7aa2ff; --alt-soft: #1d2b4c; --old: #e0b46a; --old-soft: #3a2c16; color-scheme: dark }
+  --std: #c79be3; --std-soft: #33243f; --el: #6fcf97; --el-soft: #1d3a2a; --es: #fb923c; --es-soft: #3d2616; --vwhl: #38bdf8; --vwhl-soft: #123146; --fail: #fb7185; --fail-soft: #3f1d26; --alt: #7aa2ff; --alt-soft: #1d2b4c; --old: #e0b46a; --old-soft: #3a2c16; color-scheme: dark }
 
 * { box-sizing: border-box }
 body { background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 15px; line-height: 1.55; margin: 0; padding-block: 0 48px; padding-inline: 16px }
@@ -138,28 +140,32 @@ main { padding-top: 14px }
 .card.b23::before { background: var(--incline) }
 .card.b23 .badge { background: var(--incline) }
 .card.b24::before { background: var(--es) }
+.card.b26::before { background: var(--vwhl) }
 .card.fail::before { background: var(--fail) }
-/* 엘리베이터·에스컬레이터 구분: 굵은 색 띠 + 꽉 찬 색 이름표 */
-.card.b22::before, .card.b23::before, .card.b24::before, .card.std::before, .card.fail::before { width: 6px }
-.card.b22, .card.b23, .card.b24, .card.std, .card.fail { padding-left: 18px }
-.card.b22 .badge, .card.b23 .badge, .card.b24 .badge, .card.std .badge, .card.fail .badge { font-size: 13.5px; font-weight: 700; padding: 3px 10px; border-radius: 6px; color: var(--surface); letter-spacing: 0 }
+/* 엘리베이터·에스컬레이터·휠체어리프트 구분: 굵은 색 띠 + 꽉 찬 색 이름표 */
+.card.b22::before, .card.b23::before, .card.b24::before, .card.b26::before, .card.std::before, .card.fail::before { width: 6px }
+.card.b22, .card.b23, .card.b24, .card.b26, .card.std, .card.fail { padding-left: 18px }
+.card.b22 .badge, .card.b23 .badge, .card.b24 .badge, .card.b26 .badge, .card.std .badge, .card.fail .badge { font-size: 13.5px; font-weight: 700; padding: 3px 10px; border-radius: 6px; color: var(--surface); letter-spacing: 0 }
 .card.std .badge { background: var(--std) }
 .card.b22 .badge { background: var(--el) }
 .card.b24 .badge { background: var(--es) }
+.card.b26 .badge { background: var(--vwhl) }
 .card.fail .badge { background: var(--fail) }
 .card.fail .num { font-size: 15px }
-.card.b22 .num, .card.b23 .num, .card.b24 .num { font-size: 15px }
-.chip[data-src="b22"]::before, .chip[data-src="b23"]::before, .chip[data-src="b24"]::before, .chip[data-src="std"]::before, .chip[data-src="fail"]::before, .chip[data-src="alt"]::before { content: ""; display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; vertical-align: 1px }
+.card.b22 .num, .card.b23 .num, .card.b24 .num, .card.b26 .num { font-size: 15px }
+.chip[data-src="b22"]::before, .chip[data-src="b23"]::before, .chip[data-src="b24"]::before, .chip[data-src="b26"]::before, .chip[data-src="std"]::before, .chip[data-src="fail"]::before, .chip[data-src="alt"]::before { content: ""; display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; vertical-align: 1px }
 .chip[data-src="b22"]::before { background: var(--el) }
 .chip[data-src="b23"]::before { background: var(--incline) }
 .toc h2.t-b23 { color: var(--incline); font-size: 16px; font-weight: 700 }
 @media (max-width: 520px) {
-  .srcbar .chip { padding-inline: 2px; font-size: clamp(10px, 2.85vw, 14px) }
-  .srcbar .chip::before { width: 5px !important; height: 5px !important; margin-right: 2px !important }
+  .srcbar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3px }
+  .srcbar .chip { padding: 6px 2px; font-size: clamp(11px, 3.1vw, 13px) }
+  .srcbar .chip::before { width: 6px !important; height: 6px !important; margin-right: 3px !important }
 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --incline: #5eead4 } }
 :root[data-theme="dark"] { --incline: #5eead4 }
 .chip[data-src="b24"]::before { background: var(--es) }
+.chip[data-src="b26"]::before { background: var(--vwhl) }
 .chip[data-src="fail"]::before { background: var(--fail) }
 .chip[data-src="std"]::before { background: var(--std) }
 .chip[data-src="alt"]::before { background: var(--alt) }
@@ -244,9 +250,9 @@ main { padding-top: 14px }
 .hst { font-size: 12px; font-weight: 700; color: var(--old); margin-bottom: 3px }
 .hst span { font-weight: 400; color: var(--muted); margin-left: 4px }
 .hsum ol { list-style: none; margin: 0; padding: 0 }
-.hsum li { display: grid; grid-template-columns: 9.6em 1fr; gap: 8px; font-size: 13px; line-height: 1.45; padding: 2px 0; border-top: 1px dashed var(--line) }
+.hsum li { display: grid; grid-template-columns: minmax(9.6em, auto) 1fr; gap: 8px; font-size: 13px; line-height: 1.45; padding: 2px 0; border-top: 1px dashed var(--line) }
 .hsum li:first-child { border-top: 0 }
-.hsum .sw { font-family: var(--font-mono); font-size: 11.5px; color: var(--muted); font-variant-numeric: tabular-nums }
+.hsum .sw { font-family: var(--font-mono); font-size: 11.5px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap }
 .hsum .sw i { font-style: normal; color: var(--old) }
 .b23 .hsum :is(.sw, .sg), .b23 .ht { word-break: keep-all; overflow-wrap: anywhere }
 .hsum li.cur .sw { color: var(--el); font-weight: 600 }
@@ -300,8 +306,8 @@ main { padding-top: 14px }
 .edin { font: inherit; resize: vertical; width: 100%; box-sizing: border-box; padding: 6px 8px; border: 1px solid var(--accent); border-radius: 6px; background: var(--bg); color: var(--fg) }
 .edbtns .dbtn:first-child { margin-left: 0 }
 .toc h2 { font-size: 13px; color: var(--muted); font-weight: 600; letter-spacing: .03em; margin: 0 0 8px }
-.toc h2.t-b22, .toc h2.t-b24, .toc h2.t-std, .toc h2.t-fail, .toc h2.t-alt { font-size: 16px; font-weight: 700; letter-spacing: 0 }
-.toc h2.t-b22 { color: var(--el) } .toc h2.t-b24 { color: var(--es) } .toc h2.t-std { color: var(--std) } .toc h2.t-fail { color: var(--fail) } .toc h2.t-alt { color: var(--alt) }
+.toc h2.t-b22, .toc h2.t-b24, .toc h2.t-b26, .toc h2.t-std, .toc h2.t-fail, .toc h2.t-alt { font-size: 16px; font-weight: 700; letter-spacing: 0 }
+.toc h2.t-b22 { color: var(--el) } .toc h2.t-b24 { color: var(--es) } .toc h2.t-b26 { color: var(--vwhl) } .toc h2.t-std { color: var(--std) } .toc h2.t-fail { color: var(--fail) } .toc h2.t-alt { color: var(--alt) }
 .toclist { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 6px }
 .tocitem { font: inherit; font-size: 14px; text-align: left; display: flex; justify-content: space-between; gap: 8px; align-items: baseline; padding: 9px 12px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); color: var(--fg); cursor: pointer; min-width: 0 }
 .tocitem span { min-width: 0; overflow-wrap: anywhere }
@@ -418,7 +424,7 @@ mark { background: var(--mark); color: inherit; border-radius: 2px; padding: 0 1
 
 <div class="wrap">
 <header class="top">
-  <div class="brand"><h1>검사기준 통합검색</h1><span class="sub">엘리베이터·경사형·에스컬레이터 안전기준(현행) + 적용 연혁(승강기 안전기준 연혁집, 1990년대~) + 검사방법 표준화 2016~2026 + 불합격 내용(검사결과 판정 지침) + 특례 대체기준</span></div>
+  <div class="brand"><h1>검사기준 통합검색</h1><span class="sub">엘리베이터·경사형·에스컬레이터·수직형 휠체어리프트 안전기준(현행) + 적용 연혁(승강기 안전기준 연혁집, 1990년대~) + 검사방법 표준화 2016~2026 + 불합격 내용(검사결과 판정 지침) + 특례 대체기준</span></div>
   <form class="searchrow" id="f" autocomplete="off">
     <input id="q" type="search" aria-label="검색어" enterkeyhint="search">
     <button type="submit">검색</button>
@@ -430,6 +436,7 @@ mark { background: var(--mark); color: inherit; border-radius: 2px; padding: 0 1
     <button class="chip" data-src="b22" aria-pressed="false">엘리베이터</button>
     <button class="chip" data-src="b23" aria-pressed="false" title="경사형 엘리베이터 연혁집">경사형</button>
     <button class="chip" data-src="b24" aria-pressed="false">에스컬레이터</button>
+    <button class="chip" data-src="b26" aria-pressed="false" title="별표26 수직형 휠체어리프트 안전기준 연혁집">수직휠체어</button>
     <button class="chip" data-src="std" aria-pressed="false">표준화</button>
     <button class="chip" data-src="fail" aria-pressed="false">불합격</button>
     <button class="chip" data-src="alt" aria-pressed="false">대체기준</button>
@@ -487,8 +494,9 @@ mark { background: var(--mark); color: inherit; border-radius: 2px; padding: 0 1
   const DATA = JSON.parse(document.getElementById('data').textContent);
   // 제목만 있는 상위 조항도 참조할 수 있도록 검색용 필터링 전에 보관한다.
   DATA.b23 = DATA.b23 || [];
+  DATA.b26 = DATA.b26 || [];
   const INCLINE_BOOK = DATA.incline_book || {};
-  const CLAUSE_SOURCES = ['b22', 'b23', 'b24'];
+  const CLAUSE_SOURCES = ['b22', 'b23', 'b24', 'b26'];
   const isClause = e => CLAUSE_SOURCES.includes(e.src);
   const REF_ENTRIES = Object.fromEntries(CLAUSE_SOURCES.flatMap(s => DATA[s]).map(e => [e.id, e]));
   const CITATIONS = DATA.clause_citations || {};
@@ -527,18 +535,19 @@ mark { background: var(--mark); color: inherit; border-radius: 2px; padding: 0 1
   Object.values(REF_ASSETS).filter(a => !a.historical && !(a.src === 'b24' && a.kind === 'figure' && ES_FIGURES[a.num])).forEach(a => (ASSETS_BY_OWNER[a.owner] ||= []).push(a));
   // 본문 없는 제목만 있는 조문(예: '5.6 손잡이 시스템')과 회차 목차는 검색 대상에서 제외
   // 장(章) 제목: 본문 없는 제목 조문도 목차용으로 보관
-  const CH = { b22: {}, b23: {}, b24: {} };
+  const CH = { b22: {}, b23: {}, b24: {}, b26: {} };
   CLAUSE_SOURCES.forEach(s => (DATA[s] || []).forEach(e => { if (e.num.split('.').length <= 2) CH[s][e.num] = e.title || ''; }));
   DATA.b23 = DATA.b23.filter(e => (e.text || '').trim() || INCLINE_BOOK[e.id]);
   DATA.b24 = DATA.b24.filter(e => (e.text || '').trim());
+  DATA.b26 = DATA.b26.filter(e => (e.text || '').trim() || (DATA.hist_b26 && DATA.hist_b26[e.num]));
   DATA.b22 = (DATA.b22 || []).filter(e => (e.text || '').trim());
   DATA.std = DATA.std.filter(e => e.title !== '목차');
   // ---- 개정 전 판(구버전 파일)은 쓰지 않는다. 연혁은 「승강기 안전기준 연혁집」(한국승강기안전공단, 2025.10) 기준
   const OLD = { vers: [], texts: [] }; const OV = []; const OCH = []; DATA.old = [];
   function verRange() { return ''; }
   DATA.fail = DATA.fail || [];   // 불합격 내용(검사결과 판정 및 확인검사 지침 별표2 + 지침 본문)
-  const ALL = DATA.b22.concat(DATA.b23, DATA.b24, DATA.std, DATA.fail, DATA.alt);
-  const HIST = DATA.hist || {}, HIST_ES = DATA.hist_es || {}, HIST_INCLINE = DATA.hist_incline || {};
+  const ALL = DATA.b22.concat(DATA.b23, DATA.b24, DATA.b26, DATA.std, DATA.fail, DATA.alt);
+  const HIST = DATA.hist || {}, HIST_ES = DATA.hist_es || {}, HIST_INCLINE = DATA.hist_incline || {}, HIST_B26 = DATA.hist_b26 || {};
   DATA.b23.forEach(e => {
     const h = HIST_INCLINE[e.num], book = INCLINE_BOOK[e.id];
     if (!book) { if (h && (h.blocks.length || h.cur)) e.h = h; return; }
@@ -550,7 +559,8 @@ mark { background: var(--mark); color: inherit; border-radius: 2px; padding: 0 1
   });
   DATA.b22.forEach(e => { const h = HIST[e.num]; if (h && (h.blocks.length || h.cur)) e.h = h; });
   DATA.b24.forEach(e => { const h = HIST_ES[e.num]; if (h && (h.blocks.length || h.cur)) e.h = h; });
-  const HSRC = { b23: '「경사형 엘리베이터 안전기준 연혁집」 보완본(2026.11)', b22: '「승강기 안전기준 연혁집(안)」 엘리베이터(한국승강기안전공단 검사총괄실, 2025.10)', b24: '「승강기 안전기준 연혁집」 별표24 에스컬레이터 v2.0(한국승강기안전공단 안전총괄처 검사총괄실, 2026.9)' };
+  DATA.b26.forEach(e => { const h = HIST_B26[e.num]; if (h && (h.blocks.length || h.cur)) e.h = h; });
+  const HSRC = { b23: '「경사형 엘리베이터 안전기준 연혁집」 보완본(2026.11)', b22: '「승강기 안전기준 연혁집(안)」 엘리베이터(한국승강기안전공단 검사총괄실, 2025.10)', b24: '「승강기 안전기준 연혁집」 별표24 에스컬레이터 v2.0(한국승강기안전공단 안전총괄처 검사총괄실, 2026.9)', b26: '「수직형 휠체어리프트 안전기준 연혁집」 별표26 v1.0 (행정안전부고시 제2022-18호 기준, 2001~2022)' };
   // 그림 표식 \x10파일|폭|높이(\x0e검색용 글자)\x11, 수식 표식 \x05한 줄 텍스트\x0eLaTeX\x06
   const FIGRE = /\x10([^|\x11]+)\|(\d+)\|(\d+)(?:\x0e([^\x11]*))?\x11/g;
   const EQRE = /\x05([^\x0e\x06]*)\x0e([^\x06]*)\x06/g;
@@ -573,7 +583,7 @@ mark { background: var(--mark); color: inherit; border-radius: 2px; padding: 0 1
   }
   function figHtml(f, w, h) {
     const stb = /^stb_/.test(f);   // 표준화 슬라이드 안의 표(원문 영역, stdimg/)
-    const hist = stb || /^h(el|es|in)_/.test(f);   // 연혁집·표준화 원문 영역(200dpi로 잘라 냄): 화면엔 절반 크기
+    const hist = stb || /^h(el|es|in)_|^vwhl-/.test(f);   // 연혁집·표준화 원문 영역(180~200dpi로 잘라 냄): 화면엔 절반 크기
     const dw = hist ? Math.round(w / 2) : +w, dh = hist ? Math.round(h / 2) : +h, src = (stb ? 'stdimg/' : 'fig/') + f;
     return `<span class="fig${hist ? ' h' : ''}"><button type="button" data-fz="${src}" aria-label="그림 크게 보기"><img src="${src}" loading="lazy" width="${dw}" height="${dh}" alt="${stb ? '표준화 원문 표' : hist ? '연혁집 원문 그림·표' : '기준 본문 그림'}"></button></span>`;
   }
@@ -592,7 +602,7 @@ mark { background: var(--mark); color: inherit; border-radius: 2px; padding: 0 1
   const DEF_CUR = '2019.04.04';   // 엘리베이터
   const DEF_CUR_ES = '2019.03.28'; // 에스컬레이터: 연혁집 안내 '2013.9.15 종전 연혁이 있으면 2019.3.28 적용 표시 생략'
   const defCur = e => e.src === 'b24' ? DEF_CUR_ES : DEF_CUR;   // 현행 문구 적용일이 연혁집에 없는 조문: 표시된 조문 대다수(102개)의 별표22 적용일로 간주
-  const HDATES = Array.from(new Set(Object.values(HIST).concat(Object.values(HIST_ES)).flatMap(h => h.blocks.flatMap(b => [b.from, b.to]).concat(h.cur ? [h.cur.d] : [])).filter(Boolean))).sort();
+  const HDATES = Array.from(new Set(Object.values(HIST).concat(Object.values(HIST_ES), Object.values(HIST_B26)).flatMap(h => h.blocks.flatMap(b => [b.from, b.to]).concat(h.cur ? [h.cur.d] : [])).filter(Boolean))).sort();
   const enacted = b => !(b.basis === '시행' && /시행/.test(b.head) && !/종전/.test(b.head) && !b.siheng);
   function curStart(e) {
     const h = e.h; if (!h) return null;
@@ -678,7 +688,7 @@ mark { background: var(--mark); color: inherit; border-radius: 2px; padding: 0 1
   const FAILBY = {};
   const romanA = { I: 'Ⅰ', II: 'Ⅱ', III: 'Ⅲ', IV: 'Ⅳ', V: 'Ⅴ', VI: 'Ⅵ', VII: 'Ⅶ', VIII: 'Ⅷ', IX: 'Ⅸ', X: 'Ⅹ' };
   DATA.fail.forEach(f => {
-    const src = /^별표22/.test(f.path) ? 'b22' : /^별표23/.test(f.path) ? 'b23' : /^별표24/.test(f.path) ? 'b24' : null;
+    const src = /^별표22/.test(f.path) ? 'b22' : /^별표23/.test(f.path) ? 'b23' : /^별표24/.test(f.path) ? 'b24' : /^별표26/.test(f.path) ? 'b26' : null;
     if (!src || !f.num) return;
     f.num.split(' · ').forEach(n => {
       n = n.trim().replace(/^부속서\s*/, '').replace(/^([IVX]+)(?=\.|$)/, m => romanA[m] || m).replace(/\.$/, '');
@@ -1049,7 +1059,7 @@ mark { background: var(--mark); color: inherit; border-radius: 2px; padding: 0 1
   // 엘리베이터 조문 +3, 에스컬레이터 조문·표준화 0 — 엘리베이터 검색에 에스컬레이터 것이 앞서지 않게(에스컬레이터 말은 에스컬레이터 것만 걸림)
   function srcBonus(e, about) {
     if (e.src === 'fail') { const p = e.path || ''; return /^별표22/.test(p) ? (about ? 10 : 3) : /^별표24/.test(p) && about ? 1 : 0; }
-    if (e.src === 'b24' || e.src === 'alt') return 0;
+    if (e.src === 'b24' || e.src === 'b26' || e.src === 'alt') return 0;
     return e.src === 'std' || e.src === 'old' ? 0 : 3;
   }
   // 짧은 글에 든 검색어일수록 그 글의 주제(긴 조문 속 한 번 나온 말보다 앞). 0.6~1.4배
@@ -1180,7 +1190,7 @@ mark { background: var(--mark); color: inherit; border-radius: 2px; padding: 0 1
       measure(); return;
     }
     if (!q.trim() && CHG && APPLY && !view) {
-      const all = DATA.b22.concat(DATA.b23, DATA.b24).filter(e => srcOK(e)); all.sort((x, y) => (afterInfo(x).kind === 'chg' ? 0 : 1) - (afterInfo(y).kind === 'chg' ? 0 : 1));
+      const all = DATA.b22.concat(DATA.b23, DATA.b24, DATA.b26).filter(e => srcOK(e)); all.sort((x, y) => (afterInfo(x).kind === 'chg' ? 0 : 1) - (afterInfo(y).kind === 'chg' ? 0 : 1));
       const nC = all.filter(e => afterInfo(e).kind === 'chg').length;
       $('status').innerHTML = `<span>${escHtml(applyLabel())} · 이후 바뀐 조문</span><span>당시와 문구가 다름 ${nC} · 이후 생긴 조문 ${all.length - nC}</span>`;
       const lim = SHOWN;
@@ -1189,7 +1199,7 @@ mark { background: var(--mark); color: inherit; border-radius: 2px; padding: 0 1
     }
     if (!q.trim()) {
       if (view) { renderView(); return; }
-      $('status').innerHTML = `<span>${APPLY ? applyLabel() : `엘리베이터 ${DATA.b22.length}건 · 경사형 ${DATA.b23.length}건 · 에스컬레이터 ${DATA.b24.length}건 · 표준화 ${DATA.std.length}건 · 불합격 ${DATA.fail.length}건 · 대체기준 ${DATA.alt.length}건`}</span><span>목차에서 골라 쭉 읽거나, 검색어를 넣으세요</span>`;
+      $('status').innerHTML = `<span>${APPLY ? applyLabel() : `엘리베이터 ${DATA.b22.length}건 · 경사형 ${DATA.b23.length}건 · 에스컬레이터 ${DATA.b24.length}건 · 수직형 휠체어리프트 ${DATA.b26.length}건 · 표준화 ${DATA.std.length}건 · 불합격 ${DATA.fail.length}건 · 대체기준 ${DATA.alt.length}건`}</span><span>목차에서 골라 쭉 읽거나, 검색어를 넣으세요</span>`;
       $('results').innerHTML = toc();
       return;
     }
@@ -1413,7 +1423,7 @@ mark { background: var(--mark); color: inherit; border-radius: 2px; padding: 0 1
       : isStd
       ? `<span class="badge">표준화</span><span>${escHtml(e.path)}</span>${e.num ? `<span class="num">#${e.num}</span>` : ''}`
       : isOld ? `<span class="badge">${escHtml(ARCHIVE_DOCS[e.archiveDoc]?.name || '엘리베이터')} · ${e.archiveDoc ? '원문' : APPLY && AV() < NV && e.vers.includes(AV()) ? '당시 기준' : '개정 전'}</span><span class="num">${escHtml(e.num)}</span><span class="vr" title="이 본문이 그대로 실린 판(시행일)">${verRange(e.vers)}</span>`
-      : `<span class="badge" title="${e.src === 'b23' ? '경사형 연혁집 · ' + escHtml(e.collection || '안전기준') : e.src === 'b22' ? '별표22 엘리베이터 안전기준' : '별표24 에스컬레이터 안전기준'}">${e.src === 'b23' ? '경사형' : e.src === 'b22' ? '엘리베이터' : '에스컬레이터'}</span>${e.src === 'b23' && e.group ? '' : `<span class="num">${escHtml(e.num)}</span>`}`;
+      : `<span class="badge" title="${e.src === 'b23' ? '경사형 연혁집 · ' + escHtml(e.collection || '안전기준') : e.src === 'b22' ? '별표22 엘리베이터 안전기준' : e.src === 'b26' ? '별표26 수직형 휠체어리프트 안전기준' : '별표24 에스컬레이터 안전기준'}">${e.src === 'b23' ? '경사형' : e.src === 'b22' ? '엘리베이터' : e.src === 'b26' ? '수직휠체어' : '에스컬레이터'}</span>${e.src === 'b23' && e.group ? '' : `<span class="num">${escHtml(e.num)}</span>`}`;
     const ai = null;
     // 검색어가 현행 문구엔 없고 연혁에만 있으면 어디서 찾았는지 한 줄
     const found = re ? foundHtml(e, re) : '';
@@ -1456,8 +1466,8 @@ mark { background: var(--mark); color: inherit; border-radius: 2px; padding: 0 1
     return order.map(k => ({ key: k, n: seen[k] }));
   }
   function groupLabel(s, k) { if (s === 'alt') return ALT_BY_ID[k].title; if (s === 'b23' && ({install:1,precision:1,methods:1})[k]) return ({install:'설치검사기준',precision:'정밀안전검사기준',methods:'검사방법·판정기준'})[k]; if (s === 'old') { const [vi, ch] = k.split('|'); return OV[vi] + ' · ' + ch + ' ' + (OCH[vi][ch] || ''); } return s === 'std' || s === 'fail' ? k : (/^[ⅠⅡⅢⅣⅤⅥⅦⅧⅨⅩⅪⅫX]/.test(k) ? '부속서 ' : '') + k + ' ' + (CH[s][k] || ''); }
-  const SRCNAME = { b22: '엘리베이터', b23: '경사형 엘리베이터', b24: '에스컬레이터', std: '표준화', fail: '불합격', alt: '대체기준', old: '엘리베이터 · 개정 전 판' };
-  const SOURCE_FILTERS = ['all', 'b22', 'b23', 'b24', 'std', 'fail', 'alt'];
+  const SRCNAME = { b22: '엘리베이터', b23: '경사형 엘리베이터', b24: '에스컬레이터', b26: '수직형 휠체어리프트', std: '표준화', fail: '불합격', alt: '대체기준', old: '엘리베이터 · 개정 전 판' };
+  const SOURCE_FILTERS = ['all', 'b22', 'b23', 'b24', 'b26', 'std', 'fail', 'alt'];
   function toc() {
     const srcs = src === 'all' ? SOURCE_FILTERS.slice(1) : [src === 'old' ? 'b22' : src];
     const sec = s => {
@@ -1477,7 +1487,7 @@ mark { background: var(--mark); color: inherit; border-radius: 2px; padding: 0 1
       return items;
     };
     const applied = () => { const vi = AV(); const gs = groupsOf('old').filter(g => g.key.startsWith(vi + '|')); return `<div class="dnote">${escHtml(applyLabel())}${APPLY.before ? ' (받은 판 중 가장 오래된 판)' : ''}</div><div class="toclist">${gs.map(g => { const ch = g.key.split('|')[1]; return `<button type="button" class="tocitem" data-view="old" data-key="${g.key}"><span>${escHtml(ch + ' ' + (OCH[vi][ch] || ''))}</span><em>${g.n}</em></button>`; }).join('')}</div>`; };
-    return srcs.map(s => false ? `<section class="toc"><h2>${SRCNAME[s]} <span class="h2s">${escHtml(verName(AV()))} · ${escHtml(OLD.vers[AV()].doc)}</span></h2>${applied()}</section>` : `<section class="toc"><h2 class="t-${s}">${SRCNAME[s]}${s === 'b22' ? ' <span class="h2s">현행 별표22</span>' : s === 'b23' ? ' <span class="h2s">연혁집 · 보완본</span>' : s === 'b24' ? ' <span class="h2s">현행 별표24</span>' : s === 'fail' ? ' <span class="h2s">검사결과 판정 및 확인검사 지침(2019.9.27) 별표2</span>' : ''}</h2>${sec(s)}${s === 'b22' && OV.length ? `<details class="tocver oldwrap"${view && view.src === 'old' ? ' open' : ''}><summary><b>개정 전 판</b><span>${OV[0].slice(0, 4)}~${OV[OV.length - 1].slice(0, 4)} · ${OV.length}개 판 — 설치 당시 기준 확인용</span></summary><div class="oldin">${sec('old')}</div></details>` : ''}</section>`).join('');
+    return srcs.map(s => false ? `<section class="toc"><h2>${SRCNAME[s]} <span class="h2s">${escHtml(verName(AV()))} · ${escHtml(OLD.vers[AV()].doc)}</span></h2>${applied()}</section>` : `<section class="toc"><h2 class="t-${s}">${SRCNAME[s]}${s === 'b22' ? ' <span class="h2s">현행 별표22</span>' : s === 'b23' ? ' <span class="h2s">연혁집 · 보완본</span>' : s === 'b24' ? ' <span class="h2s">현행 별표24</span>' : s === 'b26' ? ' <span class="h2s">현행 별표26 · 연혁집 v1.0</span>' : s === 'fail' ? ' <span class="h2s">검사결과 판정 및 확인검사 지침(2019.9.27) 별표2</span>' : ''}</h2>${sec(s)}${s === 'b22' && OV.length ? `<details class="tocver oldwrap"${view && view.src === 'old' ? ' open' : ''}><summary><b>개정 전 판</b><span>${OV[0].slice(0, 4)}~${OV[OV.length - 1].slice(0, 4)} · ${OV.length}개 판 — 설치 당시 기준 확인용</span></summary><div class="oldin">${sec('old')}</div></details>` : ''}</section>`).join('');
   }
   function renderView() {
     const s = view.src, gs = groupsOf(s), i = gs.findIndex(g => g.key === view.key);
@@ -1716,7 +1726,7 @@ mark { background: var(--mark); color: inherit; border-radius: 2px; padding: 0 1
   // ---- 그림 확대 보기
   const byId = {}; ALL.forEach(e => { byId[e.id] = e; });
   // ---- 조문 참조: 현재 페이지와 검색 상태를 유지하는 비모달 창
-  const REF_NAME = { b22: '엘리베이터', b23: '경사형 엘리베이터', b24: '에스컬레이터', old: '엘리베이터' };
+  const REF_NAME = { b22: '엘리베이터', b23: '경사형 엘리베이터', b24: '에스컬레이터', b26: '수직형 휠체어리프트', old: '엘리베이터' };
   const refRoman = { ...romanA, XI: 'Ⅺ', XII: 'Ⅻ', XIII: 'XⅢ', XIV: 'XⅣ' };
   const romanToken = '[Ⅰ-ⅫIVX]+';
   const refNum = n => n.replace(/^부속서\s*/, '').replace(/\s+/g, '').normalize('NFKC').replace(/^([IVX]+)(?=\.|$)/, m => refRoman[m] || m);
@@ -1745,17 +1755,18 @@ mark { background: var(--mark); color: inherit; border-radius: 2px; padding: 0 1
   function explicitReferenceSource(text) {
     const markers = Array.from(text.matchAll(/별표\s*(\d+)|KS\s*[A-Z]|\b(?:EN|ISO|IEC)\s*\d|\bSPS[-\s]*[A-Z]/gi));
     const last = markers[markers.length - 1];
-    return last ? ({22: 'b22', 23: 'b23', 24: 'b24'}[last[1]] || 'unsupported') : null;
+    return last ? ({22: 'b22', 23: 'b23', 24: 'b24', 26: 'b26'}[last[1]] || 'unsupported') : null;
   }
   function referenceSource(e, before) {
     const sentence = e && e.src === 'std' ? before : before.split(/(?<=[다함음])\.\s*/).pop();
     let source = explicitReferenceSource(sentence) || (e && e._refSource) || null;
     if (!source && e) {
       if (isClause(e)) source = e.src;
-      else if (e.src === 'fail') { const m = /별표(2[2-7])/.exec(e.path || ''); if (m) source = ({22: 'b22', 23: 'b23', 24: 'b24'}[m[1]] || 'unsupported'); }
+      else if (e.src === 'fail') { const m = /별표(2[2-7])/.exec(e.path || ''); if (m) source = ({22: 'b22', 23: 'b23', 24: 'b24', 26: 'b26'}[m[1]] || 'unsupported'); }
       else if (e.src === 'std') {
         const el = /엘리베이터/.test(e.title), es = /에스컬레이터|무빙워크/.test(e.title);
-        if (/경사형/.test(e.title || '')) source = 'b23';
+        if (/수직형\s*휠체어/.test(e.title || '')) source = 'b26';
+        else if (/경사형/.test(e.title || '')) source = 'b23';
         else if (el !== es) source = el ? 'b22' : 'b24';
       }
     }
@@ -1808,8 +1819,8 @@ mark { background: var(--mark); color: inherit; border-radius: 2px; padding: 0 1
     }
     const source = referenceSource(e, before);
     const targets = (source ? [source] : CLAUSE_SOURCES).map(s => REF_ENTRIES[s + '-' + n]).filter(Boolean);
-    // 종전 표준화 자료에서 출처 없는 번호 하나로 현행 경사형을 단정하지 않는다.
-    if (!source && e?.src === 'std' && e.year && Number(e.year) < 2019 && targets.length === 1 && targets[0].src === 'b23') return [];
+    // 종전 표준화 자료에서 출처 없는 번호 하나로 현행 경사형·수직형 휠체어리프트를 단정하지 않는다.
+    if (!source && e?.src === 'std' && e.year && Number(e.year) < 2019 && targets.length === 1 && (targets[0].src === 'b23' || targets[0].src === 'b26')) return [];
     return targets;
   }
   function linkClauseRefs(root, e) {
@@ -2094,7 +2105,7 @@ mark { background: var(--mark); color: inherit; border-radius: 2px; padding: 0 1
     // 키는 CSS 토큰명(--accent-soft → accentSoft). 일부만 넘겨도 된다. theme:'dark'|'light'로 강제 테마.
     setTheme(o) {
       const r = document.documentElement; o = o || {};
-      const map = { old: '--old', oldSoft: '--old-soft', bg: '--bg', surface: '--surface', fg: '--fg', muted: '--muted', line: '--line', accent: '--accent', accentSoft: '--accent-soft', mark: '--mark', stripe: '--stripe', std: '--std', stdSoft: '--std-soft', el: '--el', elSoft: '--el-soft', es: '--es', esSoft: '--es-soft', fail: '--fail', failSoft: '--fail-soft', alt: '--alt', altSoft: '--alt-soft', fontBody: '--font-body', fontMono: '--font-mono' };
+      const map = { old: '--old', oldSoft: '--old-soft', bg: '--bg', surface: '--surface', fg: '--fg', muted: '--muted', line: '--line', accent: '--accent', accentSoft: '--accent-soft', mark: '--mark', stripe: '--stripe', std: '--std', stdSoft: '--std-soft', el: '--el', elSoft: '--el-soft', es: '--es', esSoft: '--es-soft', vwhl: '--vwhl', vwhlSoft: '--vwhl-soft', fail: '--fail', failSoft: '--fail-soft', alt: '--alt', altSoft: '--alt-soft', fontBody: '--font-body', fontMono: '--font-mono' };
       if (o.theme === 'dark' || o.theme === 'light') r.setAttribute('data-theme', o.theme);
       for (const k in map) if (o[k]) r.style.setProperty(map[k], o[k]);
       if (o.radius != null) r.style.setProperty('--radius', String(o.radius) + 'px');

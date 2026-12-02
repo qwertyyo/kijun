@@ -56,6 +56,8 @@ d['history_asset_links'].update(incline_history_links)
 json.dump(d, open('data.json', 'w', encoding='utf-8'), ensure_ascii=False)
 from incline_book_site import apply_book_history
 apply_book_history(d)
+from vwhl_site import apply_vwhl
+apply_vwhl(d)
 d['std_legacy_refs'] = json.load(open('std_legacy_refs.json', encoding='utf-8'))
 d['clause_citations'] = json.load(open('clause_citations.json', encoding='utf-8'))
 d['alternative_criteria'] = json.load(open('alternative_criteria.json', encoding='utf-8'))
@@ -70,13 +72,14 @@ open('app_pkg/kijun.html', 'w', encoding='utf-8').write(full)
 out = {'b23': d['b23'], 'hist_incline': d['hist_incline'],
        'b22': [{k: e[k] for k in ('id', 'num', 'title', 'path', 'text')} for e in d['b22'] if e['text'].strip()],
        'b24': [{**{k: e[k] for k in ('id', 'num', 'title', 'path', 'text')}, **({'figure_refs': e['figure_refs']} if e.get('figure_refs') else {})} for e in d['b24'] if e['text'].strip()],
+       'b26': [{k: e[k] for k in ('id', 'num', 'title', 'path', 'text')} for e in d['b26'] if e['text'].strip()],
        'std': [{k: e.get(k, '') for k in ('id', 'num', 'title', 'path', 'year', 'gist', 'sec', 'text', 'img')} for e in d['std'] if e['title'] != '목차'],
        'fail': [{k: e[k] for k in ('id', 'num', 'title', 'path', 'text')} for e in d['fail']],
-       'hist': d['hist'], 'hist_es': d['hist_es'], 'es_figures': d['es_figures'], 'es_tables': d['es_tables'],
+       'hist': d['hist'], 'hist_es': d['hist_es'], 'hist_b26': d['hist_b26'], 'es_figures': d['es_figures'], 'es_tables': d['es_tables'],
        'ref_assets': d['ref_assets'], 'ref_aliases': d['ref_aliases'],
        'std_asset_links': d['std_asset_links'], 'history_asset_links': d['history_asset_links'],
        'incline_book': d['incline_book'], 'std_legacy_refs': d['std_legacy_refs'],
        'clause_citations': d['clause_citations'], 'alternative_criteria': d['alternative_criteria']}
 json.dump(out, open('app_pkg/kijun_data.json', 'w', encoding='utf-8'), ensure_ascii=False)
-pua = sum(1 for k in ('b22', 'b24') for e in d[k] for c in e['text'] + e['title'] if 0xe000 <= ord(c) <= 0xf8ff)
-print({k: len(v) for k, v in out.items()}, 'PUA left', pua, '[수식] left', sum(e['text'].count('[수식]') for k in ('b22', 'b24') for e in d[k]))
+pua = sum(1 for k in ('b22', 'b24', 'b26') for e in d[k] for c in e['text'] + e['title'] if 0xe000 <= ord(c) <= 0xf8ff)
+print({k: len(v) for k, v in out.items()}, 'PUA left', pua, '[수식] left', sum(e['text'].count('[수식]') for k in ('b22', 'b24', 'b26') for e in d[k]))

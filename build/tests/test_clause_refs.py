@@ -138,8 +138,9 @@ class ClauseReferences(unittest.TestCase):
         self.assertEqual(card.locator('[data-ref-num="Ⅰ.2.4"]').get_attribute('data-ref-ids'), 'b24-Ⅰ.2.4')
         card.locator('[data-ref-num="5.1"]').click()
         choices = self.page.locator('.ref-choice')
-        self.assertEqual(choices.count(), 3)
+        self.assertEqual(choices.count(), 4)
         self.assertEqual(choices.filter(has_text='경사형').count(), 1)
+        self.assertEqual(choices.filter(has_text='수직형 휠체어리프트').count(), 1)
         choices.filter(has_text='에스컬레이터').click()
         self.assertIn('승강기번호', self.page.locator('.ref-content').inner_text())
         self.page.locator('[data-ref-close]').click()
@@ -491,7 +492,7 @@ class ClauseReferences(unittest.TestCase):
         audit = self.page.evaluate('''() => {
           const t=__refTest, missing=[], external=[];let checked=0;
           for (const e of Object.values(t.REF_ENTRIES)) {
-            if (!['b22', 'b23', 'b24'].includes(e.src)) continue;
+            if (!['b22', 'b23', 'b24', 'b26'].includes(e.src)) continue;
             const text=(e.title+'\\n'+e.text).replace(/\\x10[^\\x11]*\\x11/g,'').replace(/\\[[^\\]]*\\]/g,'');
             for (const line of text.split('\\n')) for (const m of t.assetMentions(line)) {
               checked++;
