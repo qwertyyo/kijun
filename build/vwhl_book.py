@@ -187,6 +187,8 @@ def render_contents(text, style, max_width=462, max_height=630):
             for para in before.split('\n'):
                 if para.strip():
                     items.append(Paragraph(body_rich_text(para.strip()), style))
+                else:
+                    items.append(Spacer(1, 3))
         fname, w, h, _ = m.groups()
         items.append(Spacer(1, 3))
         items.append(image_flow(fname, int(w), int(h), max_width, max_height))
@@ -197,6 +199,8 @@ def render_contents(text, style, max_width=462, max_height=630):
         for para in tail.split('\n'):
             if para.strip():
                 items.append(Paragraph(body_rich_text(para.strip()), style))
+            else:
+                items.append(Spacer(1, 3))
     return items
 
 
