@@ -78,10 +78,15 @@ class VerticalWheelchairLiftTests(unittest.TestCase):
         self.assertNotIn('강화유리', b565['2015.05.13'])
         self.assertIn('강화유리', b565['2013.09.15'])
 
-        b546 = {b['from']: b['text'] for b in hist['5.4.6']['blocks']}
+        b546 = {b['from']: b['text'] for b in hist['5.4.6.2.2.2.1']['blocks']}
         self.assertIn('40HRC', b546['2004.12.01'])
         self.assertNotIn('40HRC', b546['2001.10.19'])
         self.assertTrue(any('3.8' in b['text'] for b in hist['1']['blocks']))
+
+        # Every hist_b26 entry MUST attach to a clause with non-empty current standard text
+        by_num = {c['num']: c for c in self.book['b26']}
+        empties = [n for n in hist if not by_num.get(n, {}).get('text', '').strip()]
+        self.assertEqual(empties, [], f'Empty-body parent headings in hist_b26: {empties}')
 
     def test_zero_pua_and_all_asset_files_exist(self):
         for c in self.book['b26']:
@@ -113,7 +118,22 @@ class VerticalWheelchairLiftTests(unittest.TestCase):
                 toc_items = page.locator('.tocitem[data-view="b26"]')
                 self.assertGreaterEqual(toc_items.count(), 15)
 
-                # Open 5.5 전기설비 및 전기기구 -> check 5.5.4 history expansion (zero 미시행 bug!)
+                # Open 5.4 구동기와 구동시스템 -> verify ZERO empty-body cards and 5.4.5.2.2 has full current text + history
+                page.locator('.tocitem[data-view="b26"][data-key="5.4"]').click()
+                page.wait_for_selector('#b26-5\\.4\\.5\\.2\\.2')
+                self.assertEqual(page.locator('#b26-5\\.4\\.5').count(), 0)
+                empty_bodies = page.locator('.card.b26').evaluate_all(
+                    "es => es.filter(c => !(c.querySelector('.body')?.innerText || '').trim()).map(c => c.id)"
+                )
+                self.assertEqual(empty_bodies, [], f'Cards missing current standard text: {empty_bodies}')
+                card_rope = page.locator('#b26-5\\.4\\.5\\.2\\.2')
+                self.assertIn('6 ㎜', card_rope.locator('.body').inner_text())
+                card_rope.locator('button.hbtn[data-hist="b26-5.4.5.2.2"]').click()
+                self.assertIn('7.4.1', card_rope.locator('.hist').inner_text())
+
+                # Back to TOC -> Open 5.5 전기설비 및 전기기구 -> check 5.5.4 history expansion (zero 미시행 bug!)
+                page.locator('.vnav.top [data-totoc]').click()
+                page.wait_for_selector('.toc h2.t-b26')
                 page.locator('.tocitem[data-view="b26"][data-key="5.5"]').click()
                 page.wait_for_selector('#b26-5\\.5\\.4')
                 card_554 = page.locator('#b26-5\\.5\\.4')

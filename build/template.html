@@ -539,7 +539,7 @@ mark { background: var(--mark); color: inherit; border-radius: 2px; padding: 0 1
   CLAUSE_SOURCES.forEach(s => (DATA[s] || []).forEach(e => { if (e.num.split('.').length <= 2) CH[s][e.num] = e.title || ''; }));
   DATA.b23 = DATA.b23.filter(e => (e.text || '').trim() || INCLINE_BOOK[e.id]);
   DATA.b24 = DATA.b24.filter(e => (e.text || '').trim());
-  DATA.b26 = DATA.b26.filter(e => (e.text || '').trim() || (DATA.hist_b26 && DATA.hist_b26[e.num]));
+  DATA.b26 = DATA.b26.filter(e => (e.text || '').trim());
   DATA.b22 = (DATA.b22 || []).filter(e => (e.text || '').trim());
   DATA.std = DATA.std.filter(e => e.title !== '목차');
   // ---- 개정 전 판(구버전 파일)은 쓰지 않는다. 연혁은 「승강기 안전기준 연혁집」(한국승강기안전공단, 2025.10) 기준

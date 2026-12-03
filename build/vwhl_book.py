@@ -202,9 +202,14 @@ def render_contents(text, style, max_width=462, max_height=630):
 
 def history_block_flows(block, styles):
     """Build a KOELSA-style history block: shaded blue arrow header + blue sans body + green diffs + bottom dotted rule."""
-    # Header strip: "➥  <head>" left-shaded, optional muted source right/below
+    # Header strip: "➥  <head>" left-shaded, optional muted source/scope right
     head_html = f'<font color="#0d2fa8"><b>{markup("➥  " + block["head"])}</b></font>'
-    src = block.get('source', '')
+    src_parts = []
+    if block.get('scope'):
+        src_parts.append(f'상위 조항 {block["scope"]}')
+    if block.get('source'):
+        src_parts.append(block['source'])
+    src = ' · '.join(src_parts)
     head_row = [
         Paragraph(head_html, styles['hist_head']),
         Paragraph(markup(src), styles['hist_src']) if src else Paragraph('', styles['hist_src']),
