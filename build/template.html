@@ -1498,12 +1498,12 @@ mark { background: var(--mark); color: inherit; border-radius: 2px; padding: 0 1
   function lawLinksBtn(e) {
     const lk = e.links || {};
     const parts = [];
-    if (lk.act?.length) parts.push('법 ' + lk.act.length);
-    if (lk.decree?.length) parts.push('영 ' + lk.decree.length);
-    if (lk.rule?.length) parts.push('규칙 ' + lk.rule.length);
+    if (lk.act?.length) parts.push('법률 ' + lk.act.length);
+    if (lk.decree?.length) parts.push('시행령 ' + lk.decree.length);
+    if (lk.rule?.length) parts.push('시행규칙 ' + lk.rule.length);
     if (lk.byl?.length) parts.push('별표 ' + lk.byl.length);
     if (!parts.length) return '';
-    return `<button type="button" class="hbtn law-link-btn" data-law-links="${e.id}" aria-expanded="false">3단 연계 · ${parts.join(' · ')}</button>`;
+    return `<button type="button" class="hbtn law-link-btn" data-law-links="${e.id}" aria-expanded="false">${parts.join(', ')}</button>`;
   }
   function lawPanelHtml(e) {
     const lk = e.links || {};
@@ -1514,6 +1514,11 @@ mark { background: var(--mark); color: inherit; border-radius: 2px; padding: 0 1
       ['byl', '관련 별표'],
     ].filter(([k]) => lk[k]?.length);
     const total = groups.reduce((n, [k]) => n + lk[k].length, 0);
+    const hdNames = [];
+    if (lk.act?.length) hdNames.push('법률');
+    if (lk.decree?.length) hdNames.push('시행령');
+    if (lk.rule?.length) hdNames.push('시행규칙');
+    if (lk.byl?.length) hdNames.push('별표');
     const body = groups.map(([k, label]) => {
       const items = lk[k].map(id => LAW_BY_ID[id]).filter(Boolean);
       return `<div class="law-tier-grp"><div class="law-tier-hd">${label} (${items.length})</div>${items.map(it => {
@@ -1526,7 +1531,7 @@ mark { background: var(--mark); color: inherit; border-radius: 2px; padding: 0 1
         return `<details class="law-rel-item"${total === 1 ? ' open' : ''}><summary><span class="law-pill t-${isByl ? 'byl' : it.tier}">${pill}</span><span class="law-rel-title">${escHtml(it.num)}${it.title ? ' (' + escHtml(it.title) + ')' : ''}</span><button type="button" class="law-rel-pop" ${popAttr} aria-haspopup="dialog">팝업</button></summary><div class="law-rel-body" data-law-rel-id="${it.id}">${stdText(it.text, null)}</div></details>`;
       }).join('')}</div>`;
     }).join('');
-    return `<div class="law-panel-bar"><span>3단 연계 (법률 ↔ 시행령 ↔ 시행규칙)</span>${total > 1 ? '<button type="button" data-law-toggle-all="open">모두 펼치기</button>' : ''}</div>${body}`;
+    return `<div class="law-panel-bar"><span>관련 ${hdNames.join(', ')}</span>${total > 1 ? '<button type="button" data-law-toggle-all="open">모두 펼치기</button>' : ''}</div>${body}`;
   }
 
   // ---- 열람(목차 → 장·회차 단위로 쭉 읽기)
@@ -1588,7 +1593,7 @@ mark { background: var(--mark); color: inherit; border-radius: 2px; padding: 0 1
       return items;
     };
     const applied = () => { const vi = AV(); const gs = groupsOf('old').filter(g => g.key.startsWith(vi + '|')); return `<div class="dnote">${escHtml(applyLabel())}${APPLY.before ? ' (받은 판 중 가장 오래된 판)' : ''}</div><div class="toclist">${gs.map(g => { const ch = g.key.split('|')[1]; return `<button type="button" class="tocitem" data-view="old" data-key="${g.key}"><span>${escHtml(ch + ' ' + (OCH[vi][ch] || ''))}</span><em>${g.n}</em></button>`; }).join('')}</div>`; };
-    return srcs.map(s => false ? `<section class="toc"><h2>${SRCNAME[s]} <span class="h2s">${escHtml(verName(AV()))} · ${escHtml(OLD.vers[AV()].doc)}</span></h2>${applied()}</section>` : `<section class="toc"><h2 class="t-${s}">${SRCNAME[s]}${s === 'b22' ? ' <span class="h2s">현행 별표22</span>' : s === 'b23' ? ' <span class="h2s">연혁집 · 보완본</span>' : s === 'b24' ? ' <span class="h2s">현행 별표24</span>' : s === 'b26' ? ' <span class="h2s">현행 별표26 · 연혁집 v1.0</span>' : s === 'b27' ? ' <span class="h2s">현행 별표27 · 연혁집 v1.0</span>' : s === 'law' ? ' <span class="h2s">현행 법률 · 시행령 · 시행규칙 (3단 연계)</span>' : s === 'fail' ? ' <span class="h2s">검사결과 판정 및 확인검사 지침(2019.9.27) 별표2</span>' : ''}</h2>${sec(s)}${s === 'b22' && OV.length ? `<details class="tocver oldwrap"${view && view.src === 'old' ? ' open' : ''}><summary><b>개정 전 판</b><span>${OV[0].slice(0, 4)}~${OV[OV.length - 1].slice(0, 4)} · ${OV.length}개 판 — 설치 당시 기준 확인용</span></summary><div class="oldin">${sec('old')}</div></details>` : ''}</section>`).join('');
+    return srcs.map(s => false ? `<section class="toc"><h2>${SRCNAME[s]} <span class="h2s">${escHtml(verName(AV()))} · ${escHtml(OLD.vers[AV()].doc)}</span></h2>${applied()}</section>` : `<section class="toc"><h2 class="t-${s}">${SRCNAME[s]}${s === 'b22' ? ' <span class="h2s">현행 별표22</span>' : s === 'b23' ? ' <span class="h2s">연혁집 · 보완본</span>' : s === 'b24' ? ' <span class="h2s">현행 별표24</span>' : s === 'b26' ? ' <span class="h2s">현행 별표26 · 연혁집 v1.0</span>' : s === 'b27' ? ' <span class="h2s">현행 별표27 · 연혁집 v1.0</span>' : s === 'law' ? ' <span class="h2s">현행 법률 · 시행령 · 시행규칙</span>' : s === 'fail' ? ' <span class="h2s">검사결과 판정 및 확인검사 지침(2019.9.27) 별표2</span>' : ''}</h2>${sec(s)}${s === 'b22' && OV.length ? `<details class="tocver oldwrap"${view && view.src === 'old' ? ' open' : ''}><summary><b>개정 전 판</b><span>${OV[0].slice(0, 4)}~${OV[OV.length - 1].slice(0, 4)} · ${OV.length}개 판 — 설치 당시 기준 확인용</span></summary><div class="oldin">${sec('old')}</div></details>` : ''}</section>`).join('');
   }
   function renderView() {
     const s = view.src, gs = groupsOf(s), i = gs.findIndex(g => g.key === view.key);

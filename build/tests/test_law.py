@@ -120,6 +120,8 @@ class ElevatorSafetyLawTests(unittest.TestCase):
                 card32 = page.locator('#law-act-32')
                 link_btn = card32.locator('button[data-law-links="law-act-32"]')
                 self.assertEqual(link_btn.count(), 1)
+                self.assertNotIn('3단', link_btn.inner_text())
+                self.assertIn('시행규칙', link_btn.inner_text())
                 link_btn.click()
                 panel = card32.locator('.law-panel')
                 self.assertTrue(panel.is_visible())
