@@ -60,6 +60,8 @@ from vwhl_site import apply_vwhl
 apply_vwhl(d)
 from iwhl_site import apply_iwhl
 apply_iwhl(d)
+from law_site import apply_law
+apply_law(d)
 d['std_legacy_refs'] = json.load(open('std_legacy_refs.json', encoding='utf-8'))
 d['clause_citations'] = json.load(open('clause_citations.json', encoding='utf-8'))
 d['alternative_criteria'] = json.load(open('alternative_criteria.json', encoding='utf-8'))

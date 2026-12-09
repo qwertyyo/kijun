@@ -27,6 +27,8 @@
   --fail-soft: #fde8ec;
   --alt: #2557d6;
   --alt-soft: #e7eefc;
+  --law: #334155;
+  --law-soft: #e9eff5;
   --old: #8a5a12;
   --old-soft: #f6ecdc;
   --radius: 10px;
@@ -36,11 +38,11 @@
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
   --bg: #121820; --surface: #1b232d; --fg: #e8edf2; --muted: #98a6b5; --line: #2d3946;
   --accent: #6cb6e4; --accent-soft: #1d3345; --mark: #5a4a00; --stripe: #e6b800;
-  --std: #c79be3; --std-soft: #33243f; --el: #6fcf97; --el-soft: #1d3a2a; --es: #fb923c; --es-soft: #3d2616; --vwhl: #38bdf8; --vwhl-soft: #123146; --iwhl: #eab308; --iwhl-soft: #3b3010; --fail: #fb7185; --fail-soft: #3f1d26; --alt: #7aa2ff; --alt-soft: #1d2b4c; --old: #e0b46a; --old-soft: #3a2c16; color-scheme: dark } }
+  --std: #c79be3; --std-soft: #33243f; --el: #6fcf97; --el-soft: #1d3a2a; --es: #fb923c; --es-soft: #3d2616; --vwhl: #38bdf8; --vwhl-soft: #123146; --iwhl: #eab308; --iwhl-soft: #3b3010; --fail: #fb7185; --fail-soft: #3f1d26; --alt: #7aa2ff; --alt-soft: #1d2b4c; --law: #94a3b8; --law-soft: #233041; --old: #e0b46a; --old-soft: #3a2c16; color-scheme: dark } }
 :root[data-theme="dark"] {
   --bg: #121820; --surface: #1b232d; --fg: #e8edf2; --muted: #98a6b5; --line: #2d3946;
   --accent: #6cb6e4; --accent-soft: #1d3345; --mark: #5a4a00; --stripe: #e6b800;
-  --std: #c79be3; --std-soft: #33243f; --el: #6fcf97; --el-soft: #1d3a2a; --es: #fb923c; --es-soft: #3d2616; --vwhl: #38bdf8; --vwhl-soft: #123146; --iwhl: #eab308; --iwhl-soft: #3b3010; --fail: #fb7185; --fail-soft: #3f1d26; --alt: #7aa2ff; --alt-soft: #1d2b4c; --old: #e0b46a; --old-soft: #3a2c16; color-scheme: dark }
+  --std: #c79be3; --std-soft: #33243f; --el: #6fcf97; --el-soft: #1d3a2a; --es: #fb923c; --es-soft: #3d2616; --vwhl: #38bdf8; --vwhl-soft: #123146; --iwhl: #eab308; --iwhl-soft: #3b3010; --fail: #fb7185; --fail-soft: #3f1d26; --alt: #7aa2ff; --alt-soft: #1d2b4c; --law: #94a3b8; --law-soft: #233041; --old: #e0b46a; --old-soft: #3a2c16; color-scheme: dark }
 
 * { box-sizing: border-box }
 body { background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 15px; line-height: 1.55; margin: 0; padding-block: 0 48px; padding-inline: 16px }
@@ -144,26 +146,33 @@ main { padding-top: 14px }
 .card.b24::before { background: var(--es) }
 .card.b26::before { background: var(--vwhl) }
 .card.b27::before { background: var(--iwhl) }
+.card.law::before { background: var(--law) }
 .card.fail::before { background: var(--fail) }
-/* 엘리베이터·에스컬레이터·휠체어리프트 구분: 굵은 색 띠 + 꽉 찬 색 이름표 */
-.card.b22::before, .card.b23::before, .card.b24::before, .card.b26::before, .card.b27::before, .card.std::before, .card.fail::before { width: 6px }
-.card.b22, .card.b23, .card.b24, .card.b26, .card.b27, .card.std, .card.fail { padding-left: 18px }
-.card.b22 .badge, .card.b23 .badge, .card.b24 .badge, .card.b26 .badge, .card.b27 .badge, .card.std .badge, .card.fail .badge { font-size: 13.5px; font-weight: 700; padding: 3px 10px; border-radius: 6px; color: var(--surface); letter-spacing: 0 }
+/* 엘리베이터·에스컬레이터·휠체어리프트·법령 구분: 굵은 색 띠 + 꽉 찬 색 이름표 */
+.card.b22::before, .card.b23::before, .card.b24::before, .card.b26::before, .card.b27::before, .card.law::before, .card.std::before, .card.fail::before { width: 6px }
+.card.b22, .card.b23, .card.b24, .card.b26, .card.b27, .card.law, .card.std, .card.fail { padding-left: 18px }
+.card.b22 .badge, .card.b23 .badge, .card.b24 .badge, .card.b26 .badge, .card.b27 .badge, .card.law .badge, .card.std .badge, .card.fail .badge { font-size: 13.5px; font-weight: 700; padding: 3px 10px; border-radius: 6px; color: var(--surface); letter-spacing: 0 }
 .card.std .badge { background: var(--std) }
 .card.b22 .badge { background: var(--el) }
 .card.b24 .badge { background: var(--es) }
 .card.b26 .badge { background: var(--vwhl) }
 .card.b27 .badge { background: var(--iwhl) }
+.card.law .badge { background: var(--law) }
+.card.law.tier-decree .badge { background: #475569; color: #fff }
+.card.law.tier-rule .badge { background: var(--law-soft); color: var(--law); border: 1px solid var(--law); padding: 2px 9px }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .card.law.tier-decree .badge { background: #cbd5e1; color: #121820 } }
+:root[data-theme="dark"] .card.law.tier-decree .badge { background: #cbd5e1; color: #121820 }
 .card.fail .badge { background: var(--fail) }
 .card.fail .num { font-size: 15px }
-.card.b22 .num, .card.b23 .num, .card.b24 .num, .card.b26 .num, .card.b27 .num { font-size: 15px }
-.chip[data-src="b22"]::before, .chip[data-src="b23"]::before, .chip[data-src="b24"]::before, .chip[data-src="b26"]::before, .chip[data-src="b27"]::before, .chip[data-src="std"]::before, .chip[data-src="fail"]::before, .chip[data-src="alt"]::before { content: ""; display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; vertical-align: 1px }
+.card.b22 .num, .card.b23 .num, .card.b24 .num, .card.b26 .num, .card.b27 .num, .card.law .num { font-size: 15px }
+.chip[data-src="b22"]::before, .chip[data-src="b23"]::before, .chip[data-src="b24"]::before, .chip[data-src="b26"]::before, .chip[data-src="b27"]::before, .chip[data-src="std"]::before, .chip[data-src="fail"]::before, .chip[data-src="alt"]::before, .chip[data-src="law"]::before { content: ""; display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; vertical-align: 1px }
 .chip[data-src="b22"]::before { background: var(--el) }
 .chip[data-src="b23"]::before { background: var(--incline) }
 .toc h2.t-b23 { color: var(--incline); font-size: 16px; font-weight: 700 }
 @media (max-width: 520px) {
-  .srcbar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px }
-  .srcbar .chip { padding: 6px 2px; font-size: clamp(11px, 3.1vw, 13px) }
+  .srcbar { display: grid; grid-template-columns: repeat(12, 1fr); gap: 3px }
+  .srcbar .chip { grid-column: span 4; padding: 6px 2px; font-size: clamp(11px, 3.1vw, 13px) }
+  .srcbar .chip:nth-child(n+7) { grid-column: span 3 }
   .srcbar .chip::before { width: 6px !important; height: 6px !important; margin-right: 3px !important }
 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --incline: #5eead4 } }
@@ -174,6 +183,7 @@ main { padding-top: 14px }
 .chip[data-src="fail"]::before { background: var(--fail) }
 .chip[data-src="std"]::before { background: var(--std) }
 .chip[data-src="alt"]::before { background: var(--alt) }
+.chip[data-src="law"]::before { background: var(--law) }
 .card .meta { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; font-size: 12px; color: var(--muted); margin-bottom: 4px }
 .badge { font-size: 11px; font-weight: 600; padding: 1px 7px; border-radius: 5px; background: var(--accent-soft); color: var(--accent); letter-spacing: .02em }
 .card.old::before { background: var(--old) }
@@ -311,8 +321,35 @@ main { padding-top: 14px }
 .edin { font: inherit; resize: vertical; width: 100%; box-sizing: border-box; padding: 6px 8px; border: 1px solid var(--accent); border-radius: 6px; background: var(--bg); color: var(--fg) }
 .edbtns .dbtn:first-child { margin-left: 0 }
 .toc h2 { font-size: 13px; color: var(--muted); font-weight: 600; letter-spacing: .03em; margin: 0 0 8px }
-.toc h2.t-b22, .toc h2.t-b24, .toc h2.t-b26, .toc h2.t-b27, .toc h2.t-std, .toc h2.t-fail, .toc h2.t-alt { font-size: 16px; font-weight: 700; letter-spacing: 0 }
-.toc h2.t-b22 { color: var(--el) } .toc h2.t-b24 { color: var(--es) } .toc h2.t-b26 { color: var(--vwhl) } .toc h2.t-b27 { color: var(--iwhl) } .toc h2.t-std { color: var(--std) } .toc h2.t-fail { color: var(--fail) } .toc h2.t-alt { color: var(--alt) }
+.toc h2.t-b22, .toc h2.t-b24, .toc h2.t-b26, .toc h2.t-b27, .toc h2.t-std, .toc h2.t-fail, .toc h2.t-alt, .toc h2.t-law { font-size: 16px; font-weight: 700; letter-spacing: 0 }
+.toc h2.t-b22 { color: var(--el) } .toc h2.t-b24 { color: var(--es) } .toc h2.t-b26 { color: var(--vwhl) } .toc h2.t-b27 { color: var(--iwhl) } .toc h2.t-std { color: var(--std) } .toc h2.t-fail { color: var(--fail) } .toc h2.t-alt { color: var(--alt) } .toc h2.t-law { color: var(--law) }
+.law-toc-tier { margin-top: 12px }
+.law-toc-tier:first-child { margin-top: 4px }
+.law-toc-tier h3 { font-size: 13.5px; font-weight: 700; color: var(--law); margin: 0 0 6px; display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap }
+.law-toc-tier h3 .h2s { font-size: 11.5px; font-weight: 500; color: var(--muted) }
+.law-panel { margin-top: 12px; padding: 10px 12px; border: 1px solid var(--line); border-left: 3px solid var(--law); border-radius: 8px; background: var(--bg) }
+.law-panel-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; font-size: 12.5px; font-weight: 700; color: var(--law) }
+.law-panel-bar button { font: inherit; font-size: 11.5px; font-weight: 600; padding: 2px 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); color: var(--accent); cursor: pointer }
+.law-tier-grp { margin-top: 8px }
+.law-tier-grp:first-of-type { margin-top: 0 }
+.law-tier-hd { font-size: 12px; font-weight: 700; color: var(--muted); margin: 0 0 4px }
+.law-rel-item { border: 1px solid var(--line); border-radius: 7px; background: var(--surface); margin-bottom: 5px; overflow: hidden }
+.law-rel-item:last-child { margin-bottom: 0 }
+.law-rel-item > summary { list-style: none; display: flex; align-items: center; gap: 6px; padding: 7px 9px; cursor: pointer; font-size: 13.5px; line-height: 1.4 }
+.law-rel-item > summary::-webkit-details-marker { display: none }
+.law-rel-item > summary::before { content: "▸"; font-size: 11px; color: var(--muted); flex: none; transition: transform .12s }
+.law-rel-item[open] > summary::before { transform: rotate(90deg) }
+.law-pill { flex: none; font-size: 11px; font-weight: 700; padding: 1px 6px; border-radius: 4px; background: var(--law); color: var(--surface) }
+.law-pill.t-decree { background: #475569; color: #fff }
+.law-pill.t-rule { background: var(--law-soft); color: var(--law); border: 1px solid var(--law); padding: 0 5px }
+.law-pill.t-byl { background: var(--accent-soft); color: var(--accent) }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .law-pill.t-decree { background: #cbd5e1; color: #121820 } }
+:root[data-theme="dark"] .law-pill.t-decree { background: #cbd5e1; color: #121820 }
+.law-rel-title { flex: 1; min-width: 0; font-weight: 600; overflow-wrap: anywhere }
+.law-rel-pop { flex: none; font: inherit; font-size: 11.5px; padding: 2px 7px; border: 1px solid var(--line); border-radius: 5px; background: var(--bg); color: var(--accent); cursor: pointer }
+.law-rel-body { padding: 8px 10px 10px; border-top: 1px dashed var(--line); font-size: 13.8px; line-height: 1.6; white-space: pre-wrap; word-break: keep-all; overflow-wrap: anywhere }
+.law-rel-body p { margin: 0 0 6px }
+.law-rel-body p:last-child { margin-bottom: 0 }
 .toclist { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 6px }
 .tocitem { font: inherit; font-size: 14px; text-align: left; display: flex; justify-content: space-between; gap: 8px; align-items: baseline; padding: 9px 12px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); color: var(--fg); cursor: pointer; min-width: 0 }
 .tocitem span { min-width: 0; overflow-wrap: anywhere }
@@ -429,7 +466,7 @@ mark { background: var(--mark); color: inherit; border-radius: 2px; padding: 0 1
 
 <div class="wrap">
 <header class="top">
-  <div class="brand"><h1>검사기준 통합검색</h1><span class="sub">엘리베이터·경사형·에스컬레이터·휠체어리프트(수직·경사) 안전기준(현행) + 적용 연혁(승강기 안전기준 연혁집, 1990년대~) + 검사방법 표준화 2016~2026 + 불합격 내용(검사결과 판정 지침) + 특례 대체기준</span></div>
+  <div class="brand"><h1>검사기준 통합검색</h1><span class="sub">엘리베이터·경사형·에스컬레이터·휠체어리프트(수직·경사) 안전기준 + 승강기 안전관리법령(법·시행령·시행규칙) + 적용 연혁 + 검사방법 표준화 + 불합격 내용 + 특례 대체기준</span></div>
   <form class="searchrow" id="f" autocomplete="off">
     <input id="q" type="search" aria-label="검색어" enterkeyhint="search">
     <button type="submit">검색</button>
@@ -446,6 +483,7 @@ mark { background: var(--mark); color: inherit; border-radius: 2px; padding: 0 1
     <button class="chip" data-src="std" aria-pressed="false">표준화</button>
     <button class="chip" data-src="fail" aria-pressed="false">불합격</button>
     <button class="chip" data-src="alt" aria-pressed="false">대체기준</button>
+    <button class="chip" data-src="law" aria-pressed="false" title="승강기 안전관리법 · 시행령 · 시행규칙 (현행)">법령</button>
     </div>
     <div class="optbar" hidden style="display:none">
     <span class="ywrap" id="vwrap" hidden style="display:none"><button type="button" class="chip ysel" id="vbtn" aria-expanded="false" aria-controls="vpop">판: 전체</button><div class="ypop" id="vpop" hidden role="group" aria-label="구기준 판 선택(여러 개 가능)"><div class="ygrid v2" id="vers"></div><div class="yfoot"><span class="hint">시행일 · 여러 개 선택 가능</span><button type="button" class="chip" id="vclear">전체</button><button type="button" class="chip" id="vclose">닫기</button></div></div></span>
@@ -501,10 +539,17 @@ mark { background: var(--mark); color: inherit; border-radius: 2px; padding: 0 1
   DATA.b23 = DATA.b23 || [];
   DATA.b26 = DATA.b26 || [];
   DATA.b27 = DATA.b27 || [];
+  DATA.law = DATA.law || [];
+  const LAW_META = DATA.law_meta || { tiers: {} };
+  const LAW_TIER_NAME = { act: '승강기 안전관리법', decree: '승강기 안전관리법 시행령', rule: '승강기 안전관리법 시행규칙' };
+  const LAW_TIER_SHORT = { act: '법률', decree: '시행령', rule: '시행규칙' };
+  const LAW_BY_ID = Object.fromEntries(DATA.law.map(e => [e.id, e]));
+  const LAW_CH = {};
+  DATA.law.forEach(e => { if (e.group && !(e.group in LAW_CH)) LAW_CH[e.group] = e.chapter || e.chapter_key || ''; });
   const INCLINE_BOOK = DATA.incline_book || {};
   const CLAUSE_SOURCES = ['b22', 'b23', 'b24', 'b26', 'b27'];
   const isClause = e => CLAUSE_SOURCES.includes(e.src);
-  const REF_ENTRIES = Object.fromEntries(CLAUSE_SOURCES.flatMap(s => DATA[s]).map(e => [e.id, e]));
+  const REF_ENTRIES = Object.fromEntries(CLAUSE_SOURCES.flatMap(s => DATA[s]).concat(DATA.law).map(e => [e.id, e]));
   const CITATIONS = DATA.clause_citations || {};
   const ARCHIVE_DOCS = CITATIONS.documents || {};
   const ALTERNATIVES = DATA.alternative_criteria || { topics: [], sources: {}, media: {} };
@@ -538,7 +583,7 @@ mark { background: var(--mark); color: inherit; border-radius: 2px; padding: 0 1
   const STD_ASSET_LINKS = DATA.std_asset_links || {};
   const HISTORY_ASSET_LINKS = DATA.history_asset_links || {};
   const ASSETS_BY_OWNER = {};
-  Object.values(REF_ASSETS).filter(a => !a.historical && !(a.src === 'b24' && a.kind === 'figure' && ES_FIGURES[a.num])).forEach(a => (ASSETS_BY_OWNER[a.owner] ||= []).push(a));
+  Object.values(REF_ASSETS).filter(a => !a.historical && a.src !== 'law' && !(a.src === 'b24' && a.kind === 'figure' && ES_FIGURES[a.num])).forEach(a => (ASSETS_BY_OWNER[a.owner] ||= []).push(a));
   // 본문 없는 제목만 있는 조문(예: '5.6 손잡이 시스템')과 회차 목차는 검색 대상에서 제외
   // 장(章) 제목: 본문 없는 제목 조문도 목차용으로 보관
   const CH = { b22: {}, b23: {}, b24: {}, b26: {}, b27: {} };
@@ -553,7 +598,7 @@ mark { background: var(--mark); color: inherit; border-radius: 2px; padding: 0 1
   const OLD = { vers: [], texts: [] }; const OV = []; const OCH = []; DATA.old = [];
   function verRange() { return ''; }
   DATA.fail = DATA.fail || [];   // 불합격 내용(검사결과 판정 및 확인검사 지침 별표2 + 지침 본문)
-  const ALL = DATA.b22.concat(DATA.b23, DATA.b24, DATA.b26, DATA.b27, DATA.std, DATA.fail, DATA.alt);
+  const ALL = DATA.b22.concat(DATA.b23, DATA.b24, DATA.b26, DATA.b27, DATA.std, DATA.fail, DATA.alt, DATA.law);
   const HIST = DATA.hist || {}, HIST_ES = DATA.hist_es || {}, HIST_INCLINE = DATA.hist_incline || {}, HIST_B26 = DATA.hist_b26 || {}, HIST_B27 = DATA.hist_b27 || {};
   DATA.b23.forEach(e => {
     const h = HIST_INCLINE[e.num], book = INCLINE_BOOK[e.id];
@@ -591,9 +636,9 @@ mark { background: var(--mark); color: inherit; border-radius: 2px; padding: 0 1
   }
   function figHtml(f, w, h) {
     const stb = /^stb_/.test(f);   // 표준화 슬라이드 안의 표(원문 영역, stdimg/)
-    const hist = stb || /^h(el|es|in)_|^(vwhl|iwhl)-/.test(f);   // 연혁집·표준화 원문 영역(180~200dpi로 잘라 냄): 화면엔 절반 크기
+    const hist = stb || /^h(el|es|in)_|^(vwhl|iwhl|law)-/.test(f);   // 연혁집·표준화·법령 별표 원문 영역(140~200dpi로 잘라 냄): 화면엔 절반 크기
     const dw = hist ? Math.round(w / 2) : +w, dh = hist ? Math.round(h / 2) : +h, src = (stb ? 'stdimg/' : 'fig/') + f;
-    return `<span class="fig${hist ? ' h' : ''}"><button type="button" data-fz="${src}" aria-label="그림 크게 보기"><img src="${src}" loading="lazy" width="${dw}" height="${dh}" alt="${stb ? '표준화 원문 표' : hist ? '연혁집 원문 그림·표' : '기준 본문 그림'}"></button></span>`;
+    return `<span class="fig${hist ? ' h' : ''}"><button type="button" data-fz="${src}" aria-label="그림 크게 보기"><img src="${src}" loading="lazy" width="${dw}" height="${dh}" alt="${stb ? '표준화 원문 표' : hist ? '원문 그림·표' : '기준 본문 그림'}"></button></span>`;
   }
   // 글자 → HTML: 수식·그림 표식을 자리표로 뺀 뒤 검색어 강조, 다시 끼운다
   function rich(s, re) {
@@ -978,6 +1023,9 @@ mark { background: var(--mark); color: inherit; border-radius: 2px; padding: 0 1
       const metadata = e.versions.flatMap(v => [v.scope, ...(v.refs || []), ...(v.checks || [])]).filter(Boolean);
       e.s = normSp([e.title, e.scope, e.gist, e.keywords, ...metadata].join(' ')); e.n = e.s.replace(/ /g, '');
       e.nb = '';
+    } else if (e.src === 'law') {
+      e.s = normSp(LAW_TIER_SHORT[e.tier] + ' ' + e.num + ' ' + (e.title || '') + ' ' + (e.path || '') + ' ' + searchText(e.text)); e.n = e.s.replace(/ /g, '');
+      e.nb = '';
     } else {
       e.s = normSp((e.src === 'fail' ? e.num + ' ' : '') + (e.title || '') + ' ' + (e.path || '') + ' ' + searchText(e.text) + ' ' + (e.gist || '')); e.n = e.s.replace(/ /g, '');
       e.nb = '';
@@ -1066,7 +1114,7 @@ mark { background: var(--mark); color: inherit; border-radius: 2px; padding: 0 1
   // 엘리베이터 조문 +3, 에스컬레이터 조문·표준화 0 — 엘리베이터 검색에 에스컬레이터 것이 앞서지 않게(에스컬레이터 말은 에스컬레이터 것만 걸림)
   function srcBonus(e, about) {
     if (e.src === 'fail') { const p = e.path || ''; return /^별표22/.test(p) ? (about ? 10 : 3) : /^별표24/.test(p) && about ? 1 : 0; }
-    if (e.src === 'b24' || e.src === 'b26' || e.src === 'b27' || e.src === 'alt') return 0;
+    if (e.src === 'b24' || e.src === 'b26' || e.src === 'b27' || e.src === 'alt' || e.src === 'law') return 0;
     return e.src === 'std' || e.src === 'old' ? 0 : 3;
   }
   // 짧은 글에 든 검색어일수록 그 글의 주제(긴 조문 속 한 번 나온 말보다 앞). 0.6~1.4배
@@ -1206,7 +1254,7 @@ mark { background: var(--mark); color: inherit; border-radius: 2px; padding: 0 1
     }
     if (!q.trim()) {
       if (view) { renderView(); return; }
-      $('status').innerHTML = `<span>${APPLY ? applyLabel() : `엘리베이터 ${DATA.b22.length}건 · 경사형 ${DATA.b23.length}건 · 에스컬레이터 ${DATA.b24.length}건 · 수직형 휠체어리프트 ${DATA.b26.length}건 · 경사형 휠체어리프트 ${DATA.b27.length}건 · 표준화 ${DATA.std.length}건 · 불합격 ${DATA.fail.length}건 · 대체기준 ${DATA.alt.length}건`}</span><span>목차에서 골라 쭉 읽거나, 검색어를 넣으세요</span>`;
+      $('status').innerHTML = `<span>${APPLY ? applyLabel() : `엘리베이터 ${DATA.b22.length}건 · 경사형 ${DATA.b23.length}건 · 에스컬레이터 ${DATA.b24.length}건 · 수직형 휠체어리프트 ${DATA.b26.length}건 · 경사형 휠체어리프트 ${DATA.b27.length}건 · 표준화 ${DATA.std.length}건 · 불합격 ${DATA.fail.length}건 · 대체기준 ${DATA.alt.length}건 · 법령 ${DATA.law.length}건`}</span><span>목차에서 골라 쭉 읽거나, 검색어를 넣으세요</span>`;
       $('results').innerHTML = toc();
       return;
     }
@@ -1429,6 +1477,8 @@ mark { background: var(--mark); color: inherit; border-radius: 2px; padding: 0 1
       ? `<span class="badge" title="승강기 설치검사 및 안전검사 결과 판정 및 확인검사 지침${e.path ? ' · ' + escHtml(e.path) : ''}">불합격${failKind(e) ? ' · ' + failKind(e) : ''}</span>${e.num ? `<span class="num">${escHtml(e.num)}</span>` : ''}`
       : isStd
       ? `<span class="badge">표준화</span><span>${escHtml(e.path)}</span>${e.num ? `<span class="num">#${e.num}</span>` : ''}`
+      : e.src === 'law'
+      ? (() => { const tm = (LAW_META.tiers || {})[e.tier]; return `<span class="badge" title="${escHtml(LAW_TIER_NAME[e.tier])}${tm ? ' (' + escHtml(tm.notice + ', ' + tm.effective + ' 시행') + ')' : ''}">${LAW_TIER_SHORT[e.tier]}</span><span class="num">${escHtml(e.num)}</span>`; })()
       : isOld ? `<span class="badge">${escHtml(ARCHIVE_DOCS[e.archiveDoc]?.name || '엘리베이터')} · ${e.archiveDoc ? '원문' : APPLY && AV() < NV && e.vers.includes(AV()) ? '당시 기준' : '개정 전'}</span><span class="num">${escHtml(e.num)}</span><span class="vr" title="이 본문이 그대로 실린 판(시행일)">${verRange(e.vers)}</span>`
       : `<span class="badge" title="${e.src === 'b23' ? '경사형 연혁집 · ' + escHtml(e.collection || '안전기준') : e.src === 'b22' ? '별표22 엘리베이터 안전기준' : e.src === 'b26' ? '별표26 수직형 휠체어리프트 안전기준' : e.src === 'b27' ? '별표27 경사형 휠체어리프트 안전기준' : '별표24 에스컬레이터 안전기준'}">${e.src === 'b23' ? '경사형' : e.src === 'b22' ? '엘리베이터' : e.src === 'b26' ? '수직휠체어' : e.src === 'b27' ? '경사휠체어' : '에스컬레이터'}</span>${e.src === 'b23' && e.group ? '' : `<span class="num">${escHtml(e.num)}</span>`}`;
     const ai = null;
@@ -1440,8 +1490,43 @@ mark { background: var(--mark); color: inherit; border-radius: 2px; padding: 0 1
     const path = (!isStd && cardPath ? `<div class="path">${hl(cardPath, re)}</div>` : '') + (e.unresolved_refs || []).map(r => `<div class="hfound">${escHtml(r.note)}</div>`).join('');
     const ctx = (hasHistory(e) ? `<button type="button" class="hbtn" data-hist="${e.id}" aria-expanded="false">적용 연혁</button>` : '');
     const alt = ALT_BY_CLAUSE[e.id] ? `<button type="button" class="hbtn" data-alt-clause="${e.id}" aria-expanded="false">대체기준</button>` : '';
+    const lawLink = e.src === 'law' && e.links ? lawLinksBtn(e) : '';
     const assets = (ASSETS_BY_OWNER[e.id] || []).map(a => `<button type="button" class="clause-ref" data-ref-assets="${a.key}" aria-haspopup="dialog">${assetLabel(a.kind)} ${a.num} · ${escHtml(a.title)}</button>`).join('<br>');
-    return `<article class="card ${isStd ? 'std' : e.src} ${re ? '' : 'open short'}" id="${e.id}"><div class="meta">${meta}${ctx}${alt}</div>${title}${path}${isClause(e) ? failHtml(e, re) : ''}${e.h ? summaryHtml(e, re) : ''}${found}<div class="body">${body}</div><button class="more" type="button">전체 보기</button>${alt ? '<div class="alt-panel" hidden></div>' : ''}${figs}${esFigureHtml(e)}${assets ? `<div class="esfigs"><h3>관련 원문 표·그림</h3>${assets}</div>` : ''}<div class="hist" hidden></div></article>`;
+    const tierCls = e.src === 'law' && e.tier ? ' tier-' + e.tier : '';
+    return `<article class="card ${isStd ? 'std' : e.src}${tierCls} ${re ? '' : 'open short'}" id="${e.id}"><div class="meta">${meta}${ctx}${alt}${lawLink}</div>${title}${path}${isClause(e) ? failHtml(e, re) : ''}${e.h ? summaryHtml(e, re) : ''}${found}<div class="body">${body}</div><button class="more" type="button">전체 보기</button>${lawLink ? '<div class="law-panel" hidden></div>' : ''}${alt ? '<div class="alt-panel" hidden></div>' : ''}${figs}${esFigureHtml(e)}${assets ? `<div class="esfigs"><h3>관련 원문 표·그림</h3>${assets}</div>` : ''}<div class="hist" hidden></div></article>`;
+  }
+  function lawLinksBtn(e) {
+    const lk = e.links || {};
+    const parts = [];
+    if (lk.act?.length) parts.push('법 ' + lk.act.length);
+    if (lk.decree?.length) parts.push('영 ' + lk.decree.length);
+    if (lk.rule?.length) parts.push('규칙 ' + lk.rule.length);
+    if (lk.byl?.length) parts.push('별표 ' + lk.byl.length);
+    if (!parts.length) return '';
+    return `<button type="button" class="hbtn law-link-btn" data-law-links="${e.id}" aria-expanded="false">3단 연계 · ${parts.join(' · ')}</button>`;
+  }
+  function lawPanelHtml(e) {
+    const lk = e.links || {};
+    const groups = [
+      ['act', '법률 · 승강기 안전관리법'],
+      ['decree', '시행령 · 승강기 안전관리법 시행령'],
+      ['rule', '시행규칙 · 승강기 안전관리법 시행규칙'],
+      ['byl', '관련 별표'],
+    ].filter(([k]) => lk[k]?.length);
+    const total = groups.reduce((n, [k]) => n + lk[k].length, 0);
+    const body = groups.map(([k, label]) => {
+      const items = lk[k].map(id => LAW_BY_ID[id]).filter(Boolean);
+      return `<div class="law-tier-grp"><div class="law-tier-hd">${label} (${items.length})</div>${items.map(it => {
+        const isByl = it.kind === 'byl';
+        const pill = isByl ? (LAW_TIER_SHORT[it.tier] + ' 별표') : LAW_TIER_SHORT[it.tier];
+        const bnum = isByl ? it.num.replace(/^별표\s*/, '') : '';
+        const popAttr = isByl
+          ? `data-ref-assets="law-${it.tier}-table-${escHtml(bnum)}"`
+          : `data-ref-ids="${it.id}" data-ref-num="${escHtml(it.num)}"`;
+        return `<details class="law-rel-item"${total === 1 ? ' open' : ''}><summary><span class="law-pill t-${isByl ? 'byl' : it.tier}">${pill}</span><span class="law-rel-title">${escHtml(it.num)}${it.title ? ' (' + escHtml(it.title) + ')' : ''}</span><button type="button" class="law-rel-pop" ${popAttr} aria-haspopup="dialog">팝업</button></summary><div class="law-rel-body" data-law-rel-id="${it.id}">${stdText(it.text, null)}</div></details>`;
+      }).join('')}</div>`;
+    }).join('');
+    return `<div class="law-panel-bar"><span>3단 연계 (법률 ↔ 시행령 ↔ 시행규칙)</span>${total > 1 ? '<button type="button" data-law-toggle-all="open">모두 펼치기</button>' : ''}</div>${body}`;
   }
 
   // ---- 열람(목차 → 장·회차 단위로 쭉 읽기)
@@ -1456,6 +1541,7 @@ mark { background: var(--mark); color: inherit; border-radius: 2px; padding: 0 1
     if (e.src === 'old') { const vi = oldVi(e); return vi + '|' + oldCh(e.num, vi); }
     if (e.src === 'std' || e.src === 'fail') return e.path;
     if (e.src === 'alt') return e.id;
+    if (e.src === 'law') return e.group;
     if (e.src === 'b23' && e.group) return e.group;
     const p = e.num.split('.');
     return (BIG[e.src][p[0]] > 80 && p.length > 1) ? p[0] + '.' + p[1] : p[0];
@@ -1472,9 +1558,9 @@ mark { background: var(--mark); color: inherit; border-radius: 2px; padding: 0 1
     });
     return order.map(k => ({ key: k, n: seen[k] }));
   }
-  function groupLabel(s, k) { if (s === 'alt') return ALT_BY_ID[k].title; if (s === 'b23' && ({install:1,precision:1,methods:1})[k]) return ({install:'설치검사기준',precision:'정밀안전검사기준',methods:'검사방법·판정기준'})[k]; if (s === 'old') { const [vi, ch] = k.split('|'); return OV[vi] + ' · ' + ch + ' ' + (OCH[vi][ch] || ''); } return s === 'std' || s === 'fail' ? k : (/^[ⅠⅡⅢⅣⅤⅥⅦⅧⅨⅩⅪⅫX]/.test(k) ? '부속서 ' : '') + k + ' ' + (CH[s][k] || ''); }
-  const SRCNAME = { b22: '엘리베이터', b23: '경사형 엘리베이터', b24: '에스컬레이터', b26: '수직형 휠체어리프트', b27: '경사형 휠체어리프트', std: '표준화', fail: '불합격', alt: '대체기준', old: '엘리베이터 · 개정 전 판' };
-  const SOURCE_FILTERS = ['all', 'b22', 'b23', 'b24', 'b26', 'b27', 'std', 'fail', 'alt'];
+  function groupLabel(s, k) { if (s === 'alt') return ALT_BY_ID[k].title; if (s === 'law') { const [t, ch] = k.split('|'); return LAW_TIER_SHORT[t] + ' · ' + (LAW_CH[k] || ch); } if (s === 'b23' && ({install:1,precision:1,methods:1})[k]) return ({install:'설치검사기준',precision:'정밀안전검사기준',methods:'검사방법·판정기준'})[k]; if (s === 'old') { const [vi, ch] = k.split('|'); return OV[vi] + ' · ' + ch + ' ' + (OCH[vi][ch] || ''); } return s === 'std' || s === 'fail' ? k : (/^[ⅠⅡⅢⅣⅤⅥⅦⅧⅨⅩⅪⅫX]/.test(k) ? '부속서 ' : '') + k + ' ' + (CH[s][k] || ''); }
+  const SRCNAME = { b22: '엘리베이터', b23: '경사형 엘리베이터', b24: '에스컬레이터', b26: '수직형 휠체어리프트', b27: '경사형 휠체어리프트', std: '표준화', fail: '불합격', alt: '대체기준', law: '승강기 안전관리법령', old: '엘리베이터 · 개정 전 판' };
+  const SOURCE_FILTERS = ['all', 'b22', 'b23', 'b24', 'b26', 'b27', 'std', 'fail', 'alt', 'law'];
   function toc() {
     const srcs = src === 'all' ? SOURCE_FILTERS.slice(1) : [src === 'old' ? 'b22' : src];
     const sec = s => {
@@ -1488,13 +1574,21 @@ mark { background: var(--mark); color: inherit; border-radius: 2px; padding: 0 1
         const byY = {};
         gs.forEach(g => { const y = (g.key.match(/^(20)?(\d{2})년/) || [])[2] || '기타'; (byY[y] = byY[y] || []).push(g); });
         items = Object.keys(byY).map(y => `<div class="tocyear"><span class="ty">${y === '기타' ? y : '20' + y}</span><div class="toclist">${byY[y].map(g => `<button type="button" class="tocitem" data-view="std" data-key="${escHtml(g.key)}"><span>${escHtml(g.key.replace(/^(20)?\d{2}년\s*/, ''))}</span><em>${g.n}</em></button>`).join('')}</div></div>`).join('');
+      } else if (s === 'law') {
+        items = ['act', 'decree', 'rule'].map(t => {
+          const tgs = gs.filter(g => g.key.startsWith(t + '|'));
+          if (!tgs.length) return '';
+          const tm = (LAW_META.tiers || {})[t];
+          const sub = tm ? `${tm.notice} · ${tm.effective} 시행` : '';
+          return `<div class="law-toc-tier"><h3>${escHtml(LAW_TIER_NAME[t])} (${LAW_TIER_SHORT[t]})${sub ? ` <span class="h2s">${escHtml(sub)}</span>` : ''}</h3><div class="toclist">${tgs.map(g => `<button type="button" class="tocitem" data-view="law" data-key="${escHtml(g.key)}"><span>${escHtml(LAW_CH[g.key] || g.key.split('|')[1])}</span><em>${g.n}</em></button>`).join('')}</div></div>`;
+        }).join('');
       } else {
         items = `<div class="toclist">${gs.map(g => `<button type="button" class="tocitem" data-view="${s}" data-key="${escHtml(g.key)}"><span>${escHtml(groupLabel(s, g.key))}</span><em>${g.n}</em></button>`).join('')}</div>`;
       }
       return items;
     };
     const applied = () => { const vi = AV(); const gs = groupsOf('old').filter(g => g.key.startsWith(vi + '|')); return `<div class="dnote">${escHtml(applyLabel())}${APPLY.before ? ' (받은 판 중 가장 오래된 판)' : ''}</div><div class="toclist">${gs.map(g => { const ch = g.key.split('|')[1]; return `<button type="button" class="tocitem" data-view="old" data-key="${g.key}"><span>${escHtml(ch + ' ' + (OCH[vi][ch] || ''))}</span><em>${g.n}</em></button>`; }).join('')}</div>`; };
-    return srcs.map(s => false ? `<section class="toc"><h2>${SRCNAME[s]} <span class="h2s">${escHtml(verName(AV()))} · ${escHtml(OLD.vers[AV()].doc)}</span></h2>${applied()}</section>` : `<section class="toc"><h2 class="t-${s}">${SRCNAME[s]}${s === 'b22' ? ' <span class="h2s">현행 별표22</span>' : s === 'b23' ? ' <span class="h2s">연혁집 · 보완본</span>' : s === 'b24' ? ' <span class="h2s">현행 별표24</span>' : s === 'b26' ? ' <span class="h2s">현행 별표26 · 연혁집 v1.0</span>' : s === 'b27' ? ' <span class="h2s">현행 별표27 · 연혁집 v1.0</span>' : s === 'fail' ? ' <span class="h2s">검사결과 판정 및 확인검사 지침(2019.9.27) 별표2</span>' : ''}</h2>${sec(s)}${s === 'b22' && OV.length ? `<details class="tocver oldwrap"${view && view.src === 'old' ? ' open' : ''}><summary><b>개정 전 판</b><span>${OV[0].slice(0, 4)}~${OV[OV.length - 1].slice(0, 4)} · ${OV.length}개 판 — 설치 당시 기준 확인용</span></summary><div class="oldin">${sec('old')}</div></details>` : ''}</section>`).join('');
+    return srcs.map(s => false ? `<section class="toc"><h2>${SRCNAME[s]} <span class="h2s">${escHtml(verName(AV()))} · ${escHtml(OLD.vers[AV()].doc)}</span></h2>${applied()}</section>` : `<section class="toc"><h2 class="t-${s}">${SRCNAME[s]}${s === 'b22' ? ' <span class="h2s">현행 별표22</span>' : s === 'b23' ? ' <span class="h2s">연혁집 · 보완본</span>' : s === 'b24' ? ' <span class="h2s">현행 별표24</span>' : s === 'b26' ? ' <span class="h2s">현행 별표26 · 연혁집 v1.0</span>' : s === 'b27' ? ' <span class="h2s">현행 별표27 · 연혁집 v1.0</span>' : s === 'law' ? ' <span class="h2s">현행 법률 · 시행령 · 시행규칙 (3단 연계)</span>' : s === 'fail' ? ' <span class="h2s">검사결과 판정 및 확인검사 지침(2019.9.27) 별표2</span>' : ''}</h2>${sec(s)}${s === 'b22' && OV.length ? `<details class="tocver oldwrap"${view && view.src === 'old' ? ' open' : ''}><summary><b>개정 전 판</b><span>${OV[0].slice(0, 4)}~${OV[OV.length - 1].slice(0, 4)} · ${OV.length}개 판 — 설치 당시 기준 확인용</span></summary><div class="oldin">${sec('old')}</div></details>` : ''}</section>`).join('');
   }
   function renderView() {
     const s = view.src, gs = groupsOf(s), i = gs.findIndex(g => g.key === view.key);
@@ -1551,6 +1645,30 @@ mark { background: var(--mark); color: inherit; border-radius: 2px; padding: 0 1
     if (ev.target.closest('[data-more]')) { SHOWN += 80; const y = getY(); render(); setY(y); return; }
     const gs = ev.target.closest('[data-gosrc]'); if (gs) { src = gs.dataset.gosrc; srcSync(); render(); setY(0); return; }
     const hb = ev.target.closest('[data-hist]'); if (hb) { const c = hb.closest('.card'), box = c.querySelector('.hist'); const open = box.hidden; box.hidden = !open; if (open && !box.innerHTML) { const e = byId[hb.dataset.hist]; box.innerHTML = historyHtml(e); linkClauseRefs(box, e); box.querySelectorAll('.ht').forEach(x => { if (x.scrollHeight <= x.clientHeight + 4) { x.classList.remove('clip'); x.nextElementSibling.remove(); } }); } box.hidden = !open; hb.setAttribute('aria-expanded', String(open)); return; }
+    const lb = ev.target.closest('[data-law-links]');
+    if (lb) {
+      const box = lb.closest('.card').querySelector('.law-panel');
+      const e = LAW_BY_ID[lb.dataset.lawLinks];
+      if (e && !box.firstElementChild) {
+        box.innerHTML = lawPanelHtml(e);
+        box.querySelectorAll('.law-rel-body').forEach(el => {
+          const rel = LAW_BY_ID[el.dataset.lawRelId];
+          if (rel) linkClauseRefs(el, rel);
+        });
+      }
+      box.hidden = !box.hidden;
+      lb.setAttribute('aria-expanded', String(!box.hidden));
+      return;
+    }
+    const lall = ev.target.closest('[data-law-toggle-all]');
+    if (lall) {
+      const panel = lall.closest('.law-panel');
+      const open = lall.dataset.lawToggleAll === 'open';
+      panel.querySelectorAll('details.law-rel-item').forEach(d => { d.open = open; });
+      lall.dataset.lawToggleAll = open ? 'close' : 'open';
+      lall.textContent = open ? '모두 접기' : '모두 펼치기';
+      return;
+    }
     const alt = ev.target.closest('[data-alt-clause]');
     if (alt) {
       const box = alt.closest('.card').querySelector('.alt-panel');
@@ -1731,7 +1849,7 @@ mark { background: var(--mark); color: inherit; border-radius: 2px; padding: 0 1
   // ---- 그림 확대 보기
   const byId = {}; ALL.forEach(e => { byId[e.id] = e; });
   // ---- 조문 참조: 현재 페이지와 검색 상태를 유지하는 비모달 창
-  const REF_NAME = { b22: '엘리베이터', b23: '경사형 엘리베이터', b24: '에스컬레이터', b26: '수직형 휠체어리프트', b27: '경사형 휠체어리프트', old: '엘리베이터' };
+  const REF_NAME = { b22: '엘리베이터', b23: '경사형 엘리베이터', b24: '에스컬레이터', b26: '수직형 휠체어리프트', b27: '경사형 휠체어리프트', law: '승강기 안전관리법령', old: '엘리베이터' };
   const refRoman = { ...romanA, XI: 'Ⅺ', XII: 'Ⅻ', XIII: 'XⅢ', XIV: 'XⅣ' };
   const romanToken = '[Ⅰ-ⅫIVX]+';
   const refNum = n => n.replace(/^부속서\s*/, '').replace(/\s+/g, '').normalize('NFKC').replace(/^([IVX]+)(?=\.|$)/, m => refRoman[m] || m);
@@ -1739,7 +1857,59 @@ mark { background: var(--mark); color: inherit; border-radius: 2px; padding: 0 1
   const assetNumber = `(?:${romanToken}\\s*\\.\\s*)?\\d+(?:\\.\\d+)*`;
   const clausePattern = new RegExp(`(?:부속서\\s*${romanToken}(?:\\.\\d+)*|${romanToken}(?:\\.\\d+)+|\\d+(?:\\.\\d+)+)`, 'g');
   const citationBlock = 'p,h2,h3,h4,td,th,li,.ht,.hd,.hn,.hfoot,.gist,.hsum,.path,.body,.fsum,.hfound,.esfigs';
-  const refName = e => ARCHIVE_DOCS[e.archiveDoc]?.name || REF_NAME[e.src];
+  const refName = e => e.src === 'law' ? (LAW_TIER_NAME[e.tier] || '승강기 안전관리법령') : (ARCHIVE_DOCS[e.archiveDoc]?.name || REF_NAME[e.src]);
+  function lawArtSlug(s) {
+    const m = /^제(\d+)조(?:의(\d+))?$/.exec(s);
+    return m ? (m[2] ? m[1] + '-' + m[2] : m[1]) : null;
+  }
+  function lawLinksFor(text, e) {
+    if (!e || e.src !== 'law' || !e.tier) return [];
+    const selfTier = e.tier;
+    const links = [];
+    const taken = (at, end) => links.some(x => !(end <= x.at || at >= x.at + x.text.length));
+    const subUnit = '(?:제\\d+항|제\\d+호(?:의\\d+)?|[가-힣]목|각\\s*호|각\\s*목|전단|후단|본문|단서|외의\\s*부분)';
+    const oneArt = `(?:제\\d+조(?:의\\d+)?(?:\\s*${subUnit})*|별표\\s*\\d+(?:의\\d+)?)`;
+    const chainTail = `(?:\\s*(?:부터\\s*${oneArt}\\s*까지|(?:,|·|ㆍ|및|또는|와|과)\\s*${oneArt}))*`;
+    // 1. 외부 법령(「건축법」 등) 인용 구간은 차단하여 승강기법 조문으로 오인하지 않는다.
+    const blocked = [];
+    const extRe = new RegExp(`「(?!승강기\\s*안전관리법)[^」]+」(?:\\s*시행령|\\s*시행규칙)?(?:\\([^)]*\\))?(?:\\s*(?:같은\\s*(?:법|영|규칙)\\s*)?${oneArt}${chainTail})*`, 'g');
+    for (const m of text.matchAll(extRe)) blocked.push([m.index, m.index + m[0].length]);
+    const isBlocked = (at, end) => blocked.some(([a, b]) => at < b && end > a);
+    // 2. 명시적 계층 접두('법 제32조', '영 제27조', '규칙 제54조', '영 별표 1' 등)
+    const prefRe = new RegExp(`(「승강기\\s*안전관리법\\s*시행규칙」(?:\\([^)]*\\))?|「승강기\\s*안전관리법\\s*시행령」(?:\\([^)]*\\))?|「승강기\\s*안전관리법」(?:\\([^)]*\\))?|(?<![가-힣「"])(?<!같은\\s)(?:법|영|규칙))\\s+(${oneArt}${chainTail})`, 'g');
+    const pushItem = (tier, raw, at, selfAllowed) => {
+      const end = at + raw.length;
+      if (isBlocked(at, end) || taken(at, end)) return;
+      if (raw.startsWith('별표')) {
+        const bnum = raw.replace(/^별표\s*/, '').trim();
+        const key = `law-${tier}-table-${bnum}`;
+        if (REF_ASSETS[key]) links.push({ at, text: raw, assets: [key] });
+      } else {
+        const slug = lawArtSlug(raw);
+        const target = slug && REF_ENTRIES[`law-${tier}-${slug}`];
+        if (target && (selfAllowed || target.id !== e.id)) links.push({ at, text: raw, targets: [target] });
+      }
+    };
+    for (const m of text.matchAll(prefRe)) {
+      if (isBlocked(m.index, m.index + m[0].length)) continue;
+      const pref = m[1], chain = m[2];
+      const tier = /시행규칙|^규칙$/.test(pref) ? 'rule' : /시행령|^영$/.test(pref) ? 'decree' : 'act';
+      const chainStart = m.index + m[0].length - chain.length;
+      for (const im of chain.matchAll(/제\d+조(?:의\d+)?|별표\s*\d+(?:의\d+)?/g)) {
+        pushItem(tier, im[0], chainStart + im.index, tier !== selfTier);
+      }
+    }
+    // 3. 같은 법령 내부 조문·별표 참조('제18조', '별표 6' 등)
+    for (const m of text.matchAll(/제\d+조(?:의\d+)?|별표\s*\d+(?:의\d+)?/g)) {
+      const pre = text.slice(Math.max(0, m.index - 12), m.index);
+      if (/같은\s*(?:법|영|규칙)\s*$/.test(pre)) {
+        const lastExt = Array.from(text.slice(0, m.index).matchAll(/「([^」]+)」/g)).at(-1);
+        if (lastExt && !/승강기\s*안전관리법/.test(lastExt[1])) continue;
+      }
+      pushItem(selfTier, m[0], m.index, false);
+    }
+    return links;
+  }
   function assetMentions(text) {
     const result = [];
     for (const m of text.matchAll(new RegExp('(?<!별)(표|그\\s*림)\\s*(' + assetNumber + ')(?![\\d.])', 'g'))) {
@@ -1836,39 +2006,44 @@ mark { background: var(--mark); color: inherit; border-radius: 2px; padding: 0 1
       if (!nodes.length) return;
       const group = nodes; nodes = [];
       const text = group.map(n => n.textContent).join('');
-      const entry = citationSource ? { ...e, _refSource: citationSource } : e;
-      const mentions = assetMentions(text);
-      const history = group[0].parentElement.closest('[data-ref-history]');
-      const reviewed = REVIEWED_CITATIONS[e?.id]?.[history ? history.dataset.refHistory.split(':').at(-1) : 'card'];
-      let citationText = '', citationStart = 0;
-      if (reviewed) {
-        const block = group[0].parentElement.closest(citationBlock) || group[0].parentElement;
-        const range = document.createRange();
-        range.selectNodeContents(block); range.setEnd(group[0], 0);
-        citationText = block.textContent; citationStart = range.toString().length;
-      }
-      const historical = !!history || group.some(n => n.parentElement.closest('.hist, .ht, .hbody, .hup'));
-      const historyBlock = history && e?.h?.blocks[+history.dataset.refHistory.split(':').pop()];
-      const historyDate = historyBlock && (historyBlock.from || historyBlock.to);
-      const legacyNumbering = historyBlock?.legacy_numbering || (historyDate && historyDate < '2019' && group[0].parentElement.closest('.ht'));
-      const targetFor = m => historical ? { assets: history ? (HISTORY_ASSET_LINKS[history.dataset.refHistory] || {})[m.kind + '-' + m.num] || [] : [] } : assetTargets(m.kind, m.num, entry, text, m.at);
-      const matches = Array.from(text.matchAll(clausePattern));
-      // '표 Ⅱ.1의 3.1 및 3.6'은 표의 행 번호다. 일반 조문으로 연결하지 않는다.
-      const links = matches.flatMap(m => {
-        if (mentions.some(t => m.index >= t.at && m.index < t.end)) return [];
-        const table = mentions.filter(t => t.end <= m.index).pop();
-        if (table && table.kind === 'table' && /^(?:의\s*)?[\(\[]?\s*(?:\d+(?:\.\d+)+\s*[\)\]]?\s*(?:및|또는|,|·|ㆍ|와|과|~|∼)\s*[\(\[]?\s*)*$/.test(text.slice(table.end, m.index).trim())) {
-          const target = targetFor(table), asset = REF_ASSETS[target.assets[0]];
-          return target.assets.length ? [{ at: m.index, text: m[0], ...target, page: (asset.row_pages || {})[m[0]] || 0 }] : [];
+      let links;
+      if (e && e.src === 'law') {
+        links = lawLinksFor(text, e);
+      } else {
+        const entry = citationSource ? { ...e, _refSource: citationSource } : e;
+        const mentions = assetMentions(text);
+        const history = group[0].parentElement.closest('[data-ref-history]');
+        const reviewed = REVIEWED_CITATIONS[e?.id]?.[history ? history.dataset.refHistory.split(':').at(-1) : 'card'];
+        let citationText = '', citationStart = 0;
+        if (reviewed) {
+          const block = group[0].parentElement.closest(citationBlock) || group[0].parentElement;
+          const range = document.createRange();
+          range.selectNodeContents(block); range.setEnd(group[0], 0);
+          citationText = block.textContent; citationStart = range.toString().length;
         }
-        if (/[\d.A-Za-z_Ⅰ-Ⅻ]/.test(text[m.index - 1] || '') || /^[\dA-Za-z_Ⅰ-Ⅻ]/.test(text.slice(m.index + m[0].length, m.index + m[0].length + 1))) return [];
-        const start = citationStart + m.index, end = start + m[0].length;
-        const rule = reviewed?.find(([label, offset, before, after]) => label === m[0] && offset === start
-          && citationText.slice(0, start).endsWith(before) && citationText.startsWith(after, end));
-        const targets = rule ? rule[4].map(id => REF_ENTRIES[id]).filter(Boolean) : legacyNumbering ? [] : referenceTargets(m[0], entry, text, m.index);
-        return targets.length ? [{ at: m.index, text: m[0], targets }] : [];
-      });
-      mentions.forEach(m => { const target = targetFor(m); if (target.assets.length) links.push({ at: m.at, text: m.text, ...target }); });
+        const historical = !!history || group.some(n => n.parentElement.closest('.hist, .ht, .hbody, .hup'));
+        const historyBlock = history && e?.h?.blocks[+history.dataset.refHistory.split(':').pop()];
+        const historyDate = historyBlock && (historyBlock.from || historyBlock.to);
+        const legacyNumbering = historyBlock?.legacy_numbering || (historyDate && historyDate < '2019' && group[0].parentElement.closest('.ht'));
+        const targetFor = m => historical ? { assets: history ? (HISTORY_ASSET_LINKS[history.dataset.refHistory] || {})[m.kind + '-' + m.num] || [] : [] } : assetTargets(m.kind, m.num, entry, text, m.at);
+        const matches = Array.from(text.matchAll(clausePattern));
+        // '표 Ⅱ.1의 3.1 및 3.6'은 표의 행 번호다. 일반 조문으로 연결하지 않는다.
+        links = matches.flatMap(m => {
+          if (mentions.some(t => m.index >= t.at && m.index < t.end)) return [];
+          const table = mentions.filter(t => t.end <= m.index).pop();
+          if (table && table.kind === 'table' && /^(?:의\s*)?[\(\[]?\s*(?:\d+(?:\.\d+)+\s*[\)\]]?\s*(?:및|또는|,|·|ㆍ|와|과|~|∼)\s*[\(\[]?\s*)*$/.test(text.slice(table.end, m.index).trim())) {
+            const target = targetFor(table), asset = REF_ASSETS[target.assets[0]];
+            return target.assets.length ? [{ at: m.index, text: m[0], ...target, page: (asset.row_pages || {})[m[0]] || 0 }] : [];
+          }
+          if (/[\d.A-Za-z_Ⅰ-Ⅻ]/.test(text[m.index - 1] || '') || /^[\dA-Za-z_Ⅰ-Ⅻ]/.test(text.slice(m.index + m[0].length, m.index + m[0].length + 1))) return [];
+          const start = citationStart + m.index, end = start + m[0].length;
+          const rule = reviewed?.find(([label, offset, before, after]) => label === m[0] && offset === start
+            && citationText.slice(0, start).endsWith(before) && citationText.startsWith(after, end));
+          const targets = rule ? rule[4].map(id => REF_ENTRIES[id]).filter(Boolean) : legacyNumbering ? [] : referenceTargets(m[0], entry, text, m.index);
+          return targets.length ? [{ at: m.index, text: m[0], targets }] : [];
+        });
+        mentions.forEach(m => { const target = targetFor(m); if (target.assets.length) links.push({ at: m.at, text: m.text, ...target }); });
+      }
       const offsets = []; let total = 0;
       group.forEach(n => { offsets.push(total); total += n.textContent.length; });
       // 뒤에서부터 바꿔 앞쪽 텍스트 노드의 오프셋과 검색어 강조를 보존한다.
@@ -1882,9 +2057,10 @@ mark { background: var(--mark); color: inherit; border-radius: 2px; padding: 0 1
         if (m.assets) {
           button.dataset.refAssets = m.assets.join(','); button.dataset.refPage = m.page || 0;
           if (m.note) button.dataset.refNote = m.note;
-          const asset = REF_ASSETS[m.assets[0]], label = assetLabel(asset.kind);
+          const asset = REF_ASSETS[m.assets[0]], label = asset.src === 'law' ? '별표' : assetLabel(asset.kind);
           if (asset.key === 'b24-table-Ⅱ.1') button.dataset.refTable = asset.num;
-          button.title = m.assets.length > 1 ? `${label} ${asset.num} — 수록 자료 선택` : `${REF_NAME[asset.src] || '표준화'} ${label} ${asset.num} ${asset.title} 보기`;
+          const srcLabel = asset.src === 'law' ? (LAW_TIER_NAME[asset.tier] || '승강기 안전관리법령') : (REF_NAME[asset.src] || '표준화');
+          button.title = m.assets.length > 1 ? `${label} ${asset.num} — 수록 자료 선택` : `${srcLabel} ${label} ${asset.num} ${asset.title} 보기`;
         } else {
           button.dataset.refIds = m.targets.map(t => t.id).join(','); button.dataset.refNum = refNum(m.text);
           button.title = m.targets.length === 1 ? `${refName(m.targets[0])} ${m.targets[0].num} 조문 보기` : `${refNum(m.text)} 조문 — 기준 선택`;
@@ -1896,7 +2072,7 @@ mark { background: var(--mark); color: inherit; border-radius: 2px; padding: 0 1
     function walk(node) {
       if (node.nodeType === Node.TEXT_NODE) { nodes.push(node); return; }
       if (node.nodeType !== Node.ELEMENT_NODE) return;
-      if (node.matches('button, a, script, style, .meta, .meq, .meqb, .katex, .esfigs, .hfound, .alt-content')) { flush(); return; }
+      if (node.matches('button, a, script, style, .meta, .meq, .meqb, .katex, .esfigs, .hfound, .alt-content, .law-panel')) { flush(); return; }
       const block = blocks.has(node.tagName); if (block) flush();
       const section = e && e.src === 'std' && node.matches('.sec');
       const savedSection = citationSection, savedSource = citationSource;
@@ -2008,8 +2184,9 @@ mark { background: var(--mark); color: inherit; border-radius: 2px; padding: 0 1
       refTitle.textContent = `${assetLabel(assets[0].kind)} ${assets[0].num} · 수록 자료 선택`;
       refContent.innerHTML = '<p class="ref-note">원문에 같은 번호의 자료가 여러 개 있습니다. 제목과 출처를 확인해 선택하세요.</p>' + assets.map(a => `<button type="button" class="ref-choice" data-ref-assets="${a.key}">${REF_NAME[a.src] || '표준화'} · ${escHtml(a.title)} · ${a.historical || a.src === 'std' ? escHtml(a.source) : '현행'}${a.src === 'std' ? ' · PDF ' + a.pages.map(p => p.page_label || p.page).join('·') + '쪽' : ''}</button>`).join('');
     } else if (assets.length) {
-      const a = assets[0], label = assetLabel(a.kind);
-      refTitle.textContent = `${REF_NAME[a.src] || '표준화'} · ${label} ${a.num}${a.historical ? ' (적용 연혁)' : a.src === 'std' ? '' : ' (현행)'}`;
+      const a = assets[0], label = a.src === 'law' ? '별표' : assetLabel(a.kind);
+      const srcName = a.src === 'law' ? (LAW_TIER_NAME[a.tier] || '승강기 안전관리법령') : (REF_NAME[a.src] || '표준화');
+      refTitle.textContent = `${srcName} · ${label} ${a.num}${a.historical ? ' (적용 연혁)' : a.src === 'std' ? '' : ' (현행)'}`;
       refContent.innerHTML = `<section class="ref-table" data-asset-key="${a.key}"><h3>${label} ${a.num} · ${escHtml(a.title)}</h3>${state.note ? `<p class="ref-note">${escHtml(state.note)}</p>` : ''}<p class="ref-note">${label} 전체 ${a.pages.length}쪽 · 누르면 확대할 수 있습니다.<br>${escHtml(a.source)}${a.src === 'std' ? ' · PDF ' + a.pages.map(p => p.page_label || p.page).join('·') + '쪽' : ''}</p>${a.pages.map((p, i) => `<figure data-table-page="${i}"><figcaption>${i + 1}/${a.pages.length}${p.title ? ' · ' + escHtml(p.title) : ''}</figcaption><button type="button" data-fz="${p.folder || 'fig'}/${p.file}" aria-label="${label} ${a.num} ${i + 1}쪽 크게 보기"><img src="${p.folder || 'fig'}/${p.file}" width="${p.width}" height="${p.height}" alt="${label} ${a.num} ${escHtml(p.title || a.title)}"></button></figure>`).join('')}</section>`;
     } else if (entries.length > 1) {
       refTitle.textContent = state.num + ' · 기준 선택';
@@ -2073,7 +2250,7 @@ mark { background: var(--mark); color: inherit; border-radius: 2px; padding: 0 1
     let el = document.getElementById('lb');
     if (!el) { el = document.createElement('div'); el.id = 'lb'; el.className = 'lb'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); document.body.appendChild(el); }
     lbState = null;
-    const label = src.startsWith('alt-pages/') ? '공단 대체기준 원문' : /fig\/h(el|es|in)_/.test(src) ? '연혁집 원문' : /stdimg\/stb_/.test(src) ? '표준화 원문 표' : '기준 원문 그림';
+    const label = src.startsWith('alt-pages/') ? '공단 대체기준 원문' : /fig\/law-/.test(src) ? '승강기 안전관리법령 별표 원문' : /fig\/h(el|es|in)_/.test(src) ? '연혁집 원문' : /stdimg\/stb_/.test(src) ? '표준화 원문 표' : '기준 원문 그림';
     el.innerHTML = `<div class="lbscroll"><img src="${src}" alt=""></div><div class="lbbar"><span>${label} · 두 손가락으로 확대</span><button type="button" data-lbclose>닫기</button></div>`;
     el.hidden = false;
   }
@@ -2111,7 +2288,7 @@ mark { background: var(--mark); color: inherit; border-radius: 2px; padding: 0 1
     // 키는 CSS 토큰명(--accent-soft → accentSoft). 일부만 넘겨도 된다. theme:'dark'|'light'로 강제 테마.
     setTheme(o) {
       const r = document.documentElement; o = o || {};
-      const map = { old: '--old', oldSoft: '--old-soft', bg: '--bg', surface: '--surface', fg: '--fg', muted: '--muted', line: '--line', accent: '--accent', accentSoft: '--accent-soft', mark: '--mark', stripe: '--stripe', std: '--std', stdSoft: '--std-soft', el: '--el', elSoft: '--el-soft', es: '--es', esSoft: '--es-soft', vwhl: '--vwhl', vwhlSoft: '--vwhl-soft', iwhl: '--iwhl', iwhlSoft: '--iwhl-soft', fail: '--fail', failSoft: '--fail-soft', alt: '--alt', altSoft: '--alt-soft', fontBody: '--font-body', fontMono: '--font-mono' };
+      const map = { old: '--old', oldSoft: '--old-soft', bg: '--bg', surface: '--surface', fg: '--fg', muted: '--muted', line: '--line', accent: '--accent', accentSoft: '--accent-soft', mark: '--mark', stripe: '--stripe', std: '--std', stdSoft: '--std-soft', el: '--el', elSoft: '--el-soft', es: '--es', esSoft: '--es-soft', vwhl: '--vwhl', vwhlSoft: '--vwhl-soft', iwhl: '--iwhl', iwhlSoft: '--iwhl-soft', fail: '--fail', failSoft: '--fail-soft', alt: '--alt', altSoft: '--alt-soft', law: '--law', lawSoft: '--law-soft', fontBody: '--font-body', fontMono: '--font-mono' };
       if (o.theme === 'dark' || o.theme === 'light') r.setAttribute('data-theme', o.theme);
       for (const k in map) if (o[k]) r.style.setProperty(map[k], o[k]);
       if (o.radius != null) r.style.setProperty('--radius', String(o.radius) + 'px');
