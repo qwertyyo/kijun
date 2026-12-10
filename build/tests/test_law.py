@@ -34,6 +34,7 @@ class ElevatorSafetyLawTests(unittest.TestCase):
         self.assertEqual(self.site['law'], self.book['law'])
         self.assertEqual(self.site['law_meta'], self.book['meta'])
 
+        html_leak_re = re.compile(r'(?:href=|src=|onclick=|#AJAX|/LSW/|return\s+false|/>|</?(?:a|img|div|span|p|input|label)\b)', re.I)
         by_tier = {'act': 0, 'decree': 0, 'rule': 0}
         byls = 0
         for e in self.book['law']:
@@ -42,6 +43,9 @@ class ElevatorSafetyLawTests(unittest.TestCase):
                 by_tier[e['tier']] += 1
             elif e['kind'] == 'byl':
                 byls += 1
+            for field in ('num', 'title', 'text', 'path', 'chapter'):
+                val = e.get(field, '')
+                self.assertIsNone(html_leak_re.search(val), f'HTML/JS artifact in {e["id"]}.{field}: {val[:120]!r}')
             for ch in e['title'] + e['text'] + e['path']:
                 self.assertFalse(0xe000 <= ord(ch) <= 0xf8ff, f'PUA char in {e["id"]}')
 
@@ -162,6 +166,14 @@ class ElevatorSafetyLawTests(unittest.TestCase):
                 self.assertNotIn(['제12조', 'law-act-12'], r15_refs)
                 self.assertIn(['제11조', 'law-act-11'], r15_refs)
                 self.assertIn(['제5조', 'law-decree-5'], r15_refs)
+
+                # 시행규칙 부칙 열기 -> 부칙 8 제목에 HTML/JS 누수 없이 깔끔하게 표시되는지 확인
+                page.locator('.vnav.top [data-totoc]').click()
+                page.wait_for_selector('.toc h2.t-law')
+                page.locator('.tocitem[data-view="law"][data-key="rule|부칙"]').click()
+                page.wait_for_selector('#law-rule-add-8')
+                add8_title = page.locator('#law-rule-add-8 h2').inner_text().strip()
+                self.assertEqual(add8_title, '행정안전부령 제545호, 2025. 1. 24.')
 
                 self.assertEqual(errors, [])
                 browser.close()
