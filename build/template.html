@@ -242,11 +242,14 @@ main { padding-top: 14px }
 .hp:last-of-type { border-left-color: transparent }
 .hp::before { content: ''; position: absolute; left: -6px; top: 3px; width: 10px; height: 10px; border-radius: 50%; background: var(--surface); border: 2px solid var(--old) }
 .hp.now::before { background: var(--old) }
+.hp.cross::before { border-color: var(--accent) }
 .hd { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: baseline; margin-bottom: 4px }
 .hd b { font-family: var(--font-mono); font-size: 13.5px; font-variant-numeric: tabular-nums }
 .hd span { font-size: 12px; color: var(--muted) }
 .hd .here { font-size: 11px; color: var(--old); border: 1px solid var(--old); border-radius: 4px; padding: 0 5px }
 .hd .tag2 { font-size: 11px; color: #fff; background: var(--old); border-radius: 4px; padding: 0 5px }
+.hd .tag-cx { font-size: 11px; color: var(--accent); border: 1px solid color-mix(in srgb, var(--accent) 55%, transparent); border-radius: 4px; padding: 0 5px; font-weight: 600 }
+.hctx { font-size: 12px; line-height: 1.45; color: var(--muted); background: var(--surface); border-left: 2px solid var(--accent); padding: 3px 8px; margin: 2px 0 6px; border-radius: 0 4px 4px 0 }
 .ht { white-space: pre-wrap; font-size: 14px; line-height: 1.6; overflow-wrap: anywhere }
 .ht .history-table { width: 100%; border-collapse: collapse; margin: 5px 0; font-size: 13px }
 .history-table :is(th, td) { border: 1px solid var(--line); padding: 3px 6px; text-align: left; vertical-align: top }
@@ -269,6 +272,8 @@ main { padding-top: 14px }
 .hsum li:first-child { border-top: 0 }
 .hsum .sw { font-family: var(--font-mono); font-size: 11.5px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap }
 .hsum .sw i { font-style: normal; color: var(--old) }
+.hsum .cx-pill { font: inherit; font-size: 10.5px; line-height: 1.25; color: var(--accent); background: none; border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent); border-radius: 4px; padding: 0 4px; margin-left: 4px; cursor: pointer; vertical-align: 1px }
+.hsum .cx-pill:hover, .hsum .cx-pill:focus-visible { background: color-mix(in srgb, var(--accent) 12%, transparent) }
 .b23 .hsum :is(.sw, .sg), .b23 .ht { word-break: keep-all; overflow-wrap: anywhere }
 .hsum li.cur .sw { color: var(--el); font-weight: 600 }
 .hsum li.on { background: var(--old-soft); border-radius: 4px }
@@ -660,7 +665,7 @@ mark { background: var(--mark); color: inherit; border-radius: 2px; padding: 0 1
   function curStart(e) {
     const h = e.h; if (!h) return null;
     if (h.cur && h.cur.d) return { d: h.cur.d, raw: h.cur.raw, marked: true };
-    if (h.blocks.some(b => !b.scope)) return { d: defCur(e), raw: '', marked: false };
+    if (h.blocks.some(b => !b.scope && !b.cross_from)) return { d: defCur(e), raw: '', marked: false };
     return null;
   }
   // 범위(scope) 묶음별로 기준일에 적용되던 블록: from ≤ D(< to) 인 것 중 가장 최근. 없으면 to 만 있는 종전 기준 중 D < to
@@ -678,7 +683,7 @@ mark { background: var(--mark); color: inherit; border-radius: 2px; padding: 0 1
     const cs = curStart(e);
     if (!e.h) r = { kind: 'cur', nohist: true };
     else {
-      const own = e.h.blocks.filter(b => !b.scope), up = e.h.blocks.filter(b => b.scope);
+      const own = e.h.blocks.filter(b => !b.scope && !b.cross_from), up = e.h.blocks.filter(b => b.scope);
       const upPick = up.length ? pickBlock(up, D) : null;
       if (!cs || D >= cs.d) r = { kind: 'cur', cs, upPick };
       else { const b = pickBlock(own, D); r = b ? { kind: 'blk', blk: b, cs, upPick } : { kind: 'none', cs, upPick }; }
@@ -731,10 +736,14 @@ mark { background: var(--mark); color: inherit; border-radius: 2px; padding: 0 1
     const a = APPLY ? applicable(e, APPLY.d) : null;
     const rows = sortAsc(e.h.blocks).filter(b => plainH(b.text).trim()).map(b => {
       const on = a && (a.blk === b || a.upPick === b);
-      return `<li class="${on ? 'on' : ''}${enacted(b) ? '' : ' off'}"><span class="sw">${escHtml(blkWhen(b))}${b.scope ? ` <i>${escHtml(b.scope.split(' ')[0])}</i>` : ''}</span><span class="sg">${hl(b.g || plainH(b.text.replace(FIGRE, '')).trim().slice(0, 60) || (b.text.includes('\x10') ? '그림·표(원문)' : ''), re)}</span></li>`;
+      const tag = b.scope ? ` <i>${escHtml(b.scope.split(' ')[0])}</i>`
+        : b.cross_from ? `<button type="button" class="cx-pill" data-ref-ids="${e.src}-${escHtml(b.cross_from)}" data-ref-num="${escHtml(b.cross_from)}" aria-haspopup="dialog" title="연혁집 원수록 조항 ${escHtml(b.cross_from)} 보기">${escHtml(b.cross_from)} 연계</button>`
+        : '';
+      return `<li class="${on ? 'on' : ''}${enacted(b) ? '' : ' off'}${b.cross_from ? ' cross' : ''}"><span class="sw">${escHtml(blkWhen(b))}${tag}</span><span class="sg">${hl(b.g || plainH(b.text.replace(FIGRE, '')).trim().slice(0, 60) || (b.text.includes('\x10') ? '그림·표(원문)' : ''), re)}</span></li>`;
     });
     const cs = curStart(e);
-    rows.push(`<li class="cur${a && a.kind === 'cur' ? ' on' : ''}"><span class="sw">현행${cs && cs.marked ? ' ' + cs.d + '~ 허가분' : ''}</span><span class="sg">${hl(e.h.curg || '', re)}</span></li>`);
+    const curTxt = e.h.curg || plainH((e.text || '').replace(FIGRE, '')).trim().slice(0, 60);
+    rows.push(`<li class="cur${a && a.kind === 'cur' ? ' on' : ''}"><span class="sw">현행${cs && cs.marked ? ' ' + cs.d + '~ 허가분' : ''}</span><span class="sg">${hl(curTxt, re)}</span></li>`);
     return `<div class="hsum"><div class="hst">적용 연혁 요약 <span>연혁집</span></div><ol>${rows.join('')}</ol></div>`;
   }
   // 조문 카드 안 '불합격 내용': 판정 지침 별표2 행 중 조항 번호가 같은 것(별표22→엘리베이터, 별표24→에스컬레이터)
@@ -773,10 +782,14 @@ mark { background: var(--mark); color: inherit; border-radius: 2px; padding: 0 1
     const cs = curStart(e);
     const blockHtml = (b, tag) => {
       const sih = !e.h.summary && /시행/.test(b.head) && !/종전/.test(b.head) ? (b.siheng ? '<span class="tag2">시행</span>' : '<span class="hn2">시행 표시 없음 — 해당 연도 미시행(연혁집 표기)</span>') : '';
-      const context = b.legacy_supplement ? `<p>구 ${escHtml(b.old_num)} · ${escHtml(b.applies_to)} · 준용한 일반기준의 적용일이며, 개별 특례 인정일·준용판을 함께 확인해야 합니다.</p>` : b.context ? `<p>${escHtml(b.context)}</p>` : b.date_unknown ? `<p>${escHtml(b.date_note)}</p>` : '';
+      const cxTag = b.cross_from ? `<span class="tag-cx">${escHtml(b.cross_from)} 연계</span>` : '';
+      const context = b.cross_from
+        ? `<p class="hctx">연혁집 <button type="button" class="clause-ref" data-ref-ids="${e.src}-${escHtml(b.cross_from)}" data-ref-num="${escHtml(b.cross_from)}" aria-haspopup="dialog">${escHtml(b.cross_from)}</button> 수록 과거 규정${b.cross_ref ? ` (${escHtml(b.cross_ref)})` : ''} 연계${b.cross_part ? ` · 대상: ${escHtml(b.cross_part)}` : ''}<br>${escHtml(b.cross_reason || '')}</p>`
+        : b.legacy_supplement ? `<p>구 ${escHtml(b.old_num)} · ${escHtml(b.applies_to)} · 준용한 일반기준의 적용일이며, 개별 특례 인정일·준용판을 함께 확인해야 합니다.</p>` : b.context ? `<p>${escHtml(b.context)}</p>` : b.date_unknown ? `<p>${escHtml(b.date_note)}</p>` : '';
       const links = (b.links || []).map(key => `<button type="button" class="clause-ref" data-ref-assets="${escHtml(key)}" aria-haspopup="dialog">${escHtml(REF_ASSETS[key].title)} 원문 보기</button>`).join('<br>');
       const body = links || (e.h.summary ? reviewedHistoryText(b.text) : histText(b.text, null));
-      return `<div class="hp${tag ? ' now' : ''}" data-ref-history="${e.id}:${e.h.blocks.indexOf(b)}"><div class="hd"><b>${escHtml(b.head)}</b>${sih}${tag ? '<span class="apply">기준일 적용</span>' : ''}</div>${context}<div class="ht clip">${body}</div><button type="button" class="hx">펼치기</button></div>`;
+      const refHist = b.cross_from != null ? `${e.src}-${b.cross_from}:${b.cross_bi}` : `${e.id}:${e.h.blocks.indexOf(b)}`;
+      return `<div class="hp${tag ? ' now' : ''}${b.cross_from ? ' cross' : ''}" data-ref-history="${escHtml(refHist)}"><div class="hd"><b>${escHtml(b.head)}</b>${cxTag}${sih}${tag ? '<span class="apply">기준일 적용</span>' : ''}</div>${context}<div class="ht clip">${body}</div><button type="button" class="hx">펼치기</button></div>`;
     };
     let html = `<h4>적용 연혁 <span style="font-weight:400;color:var(--muted)">· 연혁집 기준, 오래된 순 → 현행</span></h4>`;
     const own = sortAsc(e.h.blocks.filter(b => !b.scope)), up = sortAsc(e.h.blocks.filter(b => b.scope));
@@ -2018,7 +2031,8 @@ mark { background: var(--mark); color: inherit; border-radius: 2px; padding: 0 1
         const entry = citationSource ? { ...e, _refSource: citationSource } : e;
         const mentions = assetMentions(text);
         const history = group[0].parentElement.closest('[data-ref-history]');
-        const reviewed = REVIEWED_CITATIONS[e?.id]?.[history ? history.dataset.refHistory.split(':').at(-1) : 'card'];
+        const [histEntryId, histIdx] = history ? history.dataset.refHistory.split(':') : [];
+        const reviewed = REVIEWED_CITATIONS[history ? histEntryId : e?.id]?.[history ? histIdx : 'card'];
         let citationText = '', citationStart = 0;
         if (reviewed) {
           const block = group[0].parentElement.closest(citationBlock) || group[0].parentElement;
@@ -2027,7 +2041,8 @@ mark { background: var(--mark); color: inherit; border-radius: 2px; padding: 0 1
           citationText = block.textContent; citationStart = range.toString().length;
         }
         const historical = !!history || group.some(n => n.parentElement.closest('.hist, .ht, .hbody, .hup'));
-        const historyBlock = history && e?.h?.blocks[+history.dataset.refHistory.split(':').pop()];
+        const histEntry = history ? (byId[histEntryId] || e) : e;
+        const historyBlock = history && histEntry?.h?.blocks[+histIdx];
         const historyDate = historyBlock && (historyBlock.from || historyBlock.to);
         const legacyNumbering = historyBlock?.legacy_numbering || (historyDate && historyDate < '2019' && group[0].parentElement.closest('.ht'));
         const targetFor = m => historical ? { assets: history ? (HISTORY_ASSET_LINKS[history.dataset.refHistory] || {})[m.kind + '-' + m.num] || [] : [] } : assetTargets(m.kind, m.num, entry, text, m.at);
@@ -2077,7 +2092,7 @@ mark { background: var(--mark); color: inherit; border-radius: 2px; padding: 0 1
     function walk(node) {
       if (node.nodeType === Node.TEXT_NODE) { nodes.push(node); return; }
       if (node.nodeType !== Node.ELEMENT_NODE) return;
-      if (node.matches('button, a, script, style, .meta, .meq, .meqb, .katex, .esfigs, .hfound, .alt-content, .law-panel')) { flush(); return; }
+      if (node.matches('button, a, script, style, .meta, .meq, .meqb, .katex, .esfigs, .hfound, .hctx, .hsum li.cross .sg, .alt-content, .law-panel')) { flush(); return; }
       const block = blocks.has(node.tagName); if (block) flush();
       const section = e && e.src === 'std' && node.matches('.sec');
       const savedSection = citationSection, savedSource = citationSource;

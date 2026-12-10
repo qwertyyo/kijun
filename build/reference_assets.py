@@ -120,6 +120,8 @@ def build_context_asset_links(data, catalog, base=None):
     for src, hkey in [('b22', 'hist'), ('b24', 'hist_es')]:
         for num, history in data[hkey].items():
             for index, block in enumerate(history['blocks']):
+                if block.get('cross_from'):
+                    continue
                 text = block['text']
                 images = list(re.finditer(r'\x10([^|]+)\|(\d+)\|(\d+)\x0e(.*?)\x11', text, re.S))
                 if not images:
@@ -148,6 +150,8 @@ def build_context_asset_links(data, catalog, base=None):
     for src, hkey in [('b22', 'hist'), ('b24', 'hist_es')]:
         for num, history in data[hkey].items():
             for index, block in enumerate(history['blocks']):
+                if block.get('cross_from'):
+                    continue
                 blockkey = f'{src}-{num}:{index}'
                 text = compact(prose(block['text']))
                 for match in NAMED.finditer(text):
