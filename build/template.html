@@ -315,6 +315,16 @@ main { padding-top: 14px }
 .tblwrap table { border-collapse: collapse; font-size: 13px; line-height: 1.45; min-width: 100% }
 .tblwrap th, .tblwrap td { border: 1px solid var(--line); padding: 4px 7px; vertical-align: top; text-align: left; min-width: 3.5em }
 .tblwrap th { background: var(--accent-soft); font-weight: 600 }
+.tblwrap table.law-tbl { width: 100%; font-size: 13px; line-height: 1.5; word-break: keep-all; overflow-wrap: anywhere }
+.tblwrap table.law-tbl.law-tbl-3 { min-width: 440px }
+.tblwrap table.law-tbl.law-tbl-wide { min-width: 560px }
+.tblwrap table.law-tbl.law-tbl-pen { min-width: 660px }
+.tblwrap table.law-tbl th { background: var(--law-soft); color: var(--fg); font-weight: 700; text-align: center; vertical-align: middle; padding: 6px 7px }
+.tblwrap table.law-tbl td { padding: 5px 8px; vertical-align: top; text-align: left }
+.tblwrap table.law-tbl.law-tbl-fig { width: auto; min-width: 0; max-width: 100%; margin: 4px 0 }
+.tblwrap table.law-tbl.law-tbl-fig td { text-align: center; vertical-align: middle; padding: 8px 12px }
+.tblwrap table.law-tbl.law-tbl-fig .fig { margin: 0 }
+.tblwrap table.law-tbl.law-tbl-fig .fig img { max-height: 112px; width: auto }
 .tcap { font-size: 12.5px; font-weight: 600; color: var(--muted); margin-bottom: 4px }
 .toc { margin-top: 18px }
 .shtag, .edtag { font-size: 11px; font-weight: 700; color: var(--surface); background: var(--el); border-radius: 4px; padding: 0 5px; margin-left: 4px; white-space: nowrap }
@@ -627,7 +637,11 @@ mark { background: var(--mark); color: inherit; border-radius: 2px; padding: 0 1
   function searchText(t) {
     return (t || '').split('\n').map(l => {
       if (!l.startsWith('⁣TBL')) return l;
-      try { return JSON.parse(l.slice(4)).map(r => r.join(' ')).join(' '); } catch (err) { return l; }
+      try {
+        const g = JSON.parse(l.slice(4));
+        const rows = Array.isArray(g) ? g : (g && Array.isArray(g.rows) ? g.rows : []);
+        return rows.map(r => r.map(c => typeof c === 'string' ? c : (c.t || '')).join(' ')).join(' ');
+      } catch (err) { return l; }
     }).join('\n').replace(FIGRE, (m, f, w, h, t) => t || '').replace(EQRE, '$1');
   }
   const KCACHE = {};
@@ -1298,6 +1312,23 @@ mark { background: var(--mark); color: inherit; border-radius: 2px; padding: 0 1
     return unblk(text.split('\n').map(l => {
       if (!l.startsWith(TBLMARK)) return rich(l, re);
       let g; try { g = JSON.parse(l.slice(TBLMARK.length)); } catch (err) { return ''; }
+      const cell = c => unblk(rich(c, re)).replace(/\n/g, '<br>');
+      if (!Array.isArray(g) && g && Array.isArray(g.rows)) {
+        const h = g.h || 0;
+        const ncols = (g.rows[0] || []).reduce((n, c) => n + (c.c || 1), 0);
+        const isPen = ncols === 5 && h === 2;
+        const cls = ['law-tbl', isPen ? 'law-tbl-wide law-tbl-pen' : ncols >= 4 ? 'law-tbl-wide' : ncols === 3 ? 'law-tbl-3' : '', h === 0 ? 'law-tbl-fig' : ''].filter(Boolean).join(' ');
+        const colgroup = isPen ? '<colgroup><col style="width:44%"><col style="width:17%"><col style="width:13%"><col style="width:13%"><col style="width:13%"></colgroup>' : '';
+        const rowHtml = (r, isH) => `<tr>${r.map(c => {
+          const tag = isH ? 'th' : 'td';
+          const rs = c.r > 1 ? ` rowspan="${c.r}"` : '';
+          const cs = c.c > 1 ? ` colspan="${c.c}"` : '';
+          return `<${tag}${rs}${cs}>${cell(c.t || '')}</${tag}>`;
+        }).join('')}</tr>`;
+        const head = h > 0 ? `<thead>${g.rows.slice(0, h).map(r => rowHtml(r, true)).join('')}</thead>` : '';
+        const body = `<tbody>${g.rows.slice(h).map(r => rowHtml(r, false)).join('')}</tbody>`;
+        return `<div class="tblwrap"><table class="${cls}">${colgroup}${head}${body}</table></div>`;
+      }
       // 그림만 담은 표(그림 틀)는 표 대신 그림으로
       const cells = g.flat().filter(c => c.trim());
       if (cells.length && cells.every(c => !c.replace(FIGRE, '').trim() || /^\[\s*그림/.test(c.replace(FIGRE, '').trim())) && cells.some(c => c.includes('\x10'))) {
@@ -1305,7 +1336,6 @@ mark { background: var(--mark); color: inherit; border-radius: 2px; padding: 0 1
       }
       let cap = '';
       if (g.length && g[0].filter(c => c.trim()).length === 1 && g[0][0].trim()) { cap = g[0][0]; g = g.slice(1); }
-      const cell = c => unblk(rich(c, re)).replace(/\n/g, '<br>');
       return `<div class="tblwrap">${cap ? `<div class="tcap">${cell(cap)}</div>` : ''}<table>${g.map((r, i) => `<tr>${r.map(c => i === 0 ? `<th>${cell(c)}</th>` : `<td>${cell(c)}</td>`).join('')}</tr>`).join('')}</table></div>`;
     }).join('\n').replace(/\n(<div class="tblwrap">)/g, '$1').replace(/(<\/table><\/div>)\n/g, '$1').replace(/\n?(<div class="figrow">)/g, '$1').replace(/(<div class="figrow">[\s\S]*?<\/div>)\n/g, '$1'));
   }
@@ -1537,10 +1567,7 @@ mark { background: var(--mark); color: inherit; border-radius: 2px; padding: 0 1
       return `<div class="law-tier-grp"><div class="law-tier-hd">${label} (${items.length})</div>${items.map(it => {
         const isByl = it.kind === 'byl';
         const pill = isByl ? (LAW_TIER_SHORT[it.tier] + ' 별표') : LAW_TIER_SHORT[it.tier];
-        const bnum = isByl ? it.num.replace(/^별표\s*/, '') : '';
-        const popAttr = isByl
-          ? `data-ref-assets="law-${it.tier}-table-${escHtml(bnum)}"`
-          : `data-ref-ids="${it.id}" data-ref-num="${escHtml(it.num)}"`;
+        const popAttr = `data-ref-ids="${it.id}" data-ref-num="${escHtml(it.num)}"`;
         return `<details class="law-rel-item"${total === 1 ? ' open' : ''}><summary><span class="law-pill t-${isByl ? 'byl' : it.tier}">${pill}</span><span class="law-rel-title">${escHtml(it.num)}${it.title ? ' (' + escHtml(it.title) + ')' : ''}</span><button type="button" class="law-rel-pop" ${popAttr} aria-haspopup="dialog">팝업</button></summary><div class="law-rel-body" data-law-rel-id="${it.id}">${stdText(it.text, null)}</div></details>`;
       }).join('')}</div>`;
     }).join('');
@@ -1900,8 +1927,8 @@ mark { background: var(--mark); color: inherit; border-radius: 2px; padding: 0 1
       if (isBlocked(at, end) || taken(at, end)) return;
       if (raw.startsWith('별표')) {
         const bnum = raw.replace(/^별표\s*/, '').trim();
-        const key = `law-${tier}-table-${bnum}`;
-        if (REF_ASSETS[key]) links.push({ at, text: raw, assets: [key] });
+        const target = REF_ENTRIES[`law-${tier}-byl-${bnum}`];
+        if (target && (selfAllowed || target.id !== e.id)) links.push({ at, text: raw, targets: [target] });
       } else {
         const slug = lawArtSlug(raw);
         const target = slug && REF_ENTRIES[`law-${tier}-${slug}`];

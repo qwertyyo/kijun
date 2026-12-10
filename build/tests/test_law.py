@@ -51,11 +51,25 @@ class ElevatorSafetyLawTests(unittest.TestCase):
 
         self.assertEqual(by_tier, {'act': 83, 'decree': 68, 'rule': 85})
         self.assertEqual(byls, 28)
-        self.assertEqual(len(self.book['ref_assets']), 28)
-        for key, asset in self.book['ref_assets'].items():
-            self.assertIn(key, self.site['ref_assets'])
-            for pg in asset['pages']:
-                self.assertTrue((ROOT / 'fig' / pg['file']).exists(), f'Missing fig/{pg["file"]}')
+        self.assertEqual(len(self.book['ref_assets']), 0)
+        self.assertEqual([k for k, v in self.site['ref_assets'].items() if v.get('src') == 'law'], [])
+
+        # 모든 별표가 스캔 이미지가 아닌 검색 가능한 텍스트/표로 변환되었는지 검증
+        byl_entries = [e for e in self.book['law'] if e['kind'] == 'byl']
+        tbl_count = 0
+        for e in byl_entries:
+            self.assertNotRegex(e['text'], r'\x10law-(?:decree|rule)-byl\d+-p\d+\.webp')
+            for ln in e['text'].splitlines():
+                if ln.startswith('\u2063TBL'):
+                    obj = json.loads(ln[4:])
+                    self.assertIsInstance(obj, dict)
+                    self.assertIn('rows', obj)
+                    self.assertTrue(obj['rows'])
+                    tbl_count += 1
+        self.assertEqual(tbl_count, 38)
+        # 별표 5 KC 도안 2종만 fig/law-*.webp로 유지되어야 한다
+        law_figs = sorted(p.name for p in (ROOT / 'fig').glob('law-*.webp'))
+        self.assertEqual(law_figs, ['law-rule-byl5-kc1.webp', 'law-rule-byl5-kc2.webp'])
 
     def test_three_tier_linkage_accuracy(self):
         by_id = {e['id']: e for e in self.book['law']}
@@ -142,15 +156,14 @@ class ElevatorSafetyLawTests(unittest.TestCase):
                 self.assertIn('승강기 안전관리법 시행규칙', page.locator('#ref-title').inner_text())
                 self.assertIn('제54조', page.locator('#ref-title').inner_text())
 
-                # 규칙 제54조 팝업 안에서 '별표 1' 인라인 참조 클릭 -> 별표 1 이미지 팝업 확인
-                byl_ref = page.locator('.ref-content button.clause-ref[data-ref-assets="law-rule-table-1"]').first
+                # 규칙 제54조 팝업 안에서 '별표 1' 인라인 참조 클릭 -> 텍스트/HTML 표 별표 1 팝업 확인
+                byl_ref = page.locator('.ref-content button.clause-ref[data-ref-ids="law-rule-byl-1"]').first
                 self.assertEqual(byl_ref.count(), 1)
                 byl_ref.click()
                 self.assertIn('별표 1', page.locator('#ref-title').inner_text())
-                imgs_ok = page.locator('.ref-content img').evaluate_all(
-                    'async imgs => { for (const im of imgs) await im.decode(); return imgs.length === 2 && imgs.every(im => im.naturalWidth > 500); }'
-                )
-                self.assertTrue(imgs_ok)
+                self.assertGreaterEqual(page.locator('.ref-content table.law-tbl').count(), 2)
+                self.assertIn('전기식 엘리베이터', page.locator('.ref-content').inner_text())
+                self.assertGreaterEqual(page.locator('.ref-content table.law-tbl td[rowspan]').count(), 1)
                 page.locator('[data-ref-close]').click()
 
                 # 외부 법령(「산업표준화법」 제12조 등) 오연결 방지 확인: 규칙 제15조
@@ -174,6 +187,40 @@ class ElevatorSafetyLawTests(unittest.TestCase):
                 page.wait_for_selector('#law-rule-add-8')
                 add8_title = page.locator('#law-rule-add-8 h2').inner_text().strip()
                 self.assertEqual(add8_title, '행정안전부령 제545호, 2025. 1. 24.')
+
+                # 시행규칙 별표 5 -> 텍스트 + KC 도안 이미지 2종(4개 img) 정상 렌더 확인
+                page.locator('.vnav.top [data-totoc]').click()
+                page.wait_for_selector('.toc h2.t-law')
+                page.locator('.tocitem[data-view="law"][data-key="rule|별표"]').click()
+                page.wait_for_selector('#law-rule-byl-5')
+                page.locator('#law-rule-byl-5').scroll_into_view_if_needed()
+                kc_ok = page.locator('#law-rule-byl-5 table.law-tbl-fig img').evaluate_all(
+                    'async imgs => { for (const im of imgs) { im.loading = "eager"; im.scrollIntoView(); await im.decode(); } return imgs.length === 4 && imgs.every(im => im.naturalWidth > 100); }'
+                )
+                self.assertTrue(kc_ok)
+                self.assertIn('부품안전인증번호:', page.locator('#law-rule-byl-5').inner_text())
+
+                # 별표 13 과태료 표 본문 검색 + <mark> 하이라이트 + 모바일 가로 넘침 0 확인
+                q = page.locator('#q')
+                q.fill('변경등록을 하지 않은')
+                q.press('Enter')
+                page.wait_for_selector('#law-decree-byl-13')
+                card13 = page.locator('#law-decree-byl-13')
+                more_btn = card13.locator('button.more')
+                if more_btn.is_visible():
+                    more_btn.click()
+                self.assertEqual(card13.locator('table.law-tbl.law-tbl-wide').count(), 1)
+                self.assertEqual(card13.locator('table.law-tbl thead th[rowspan="2"]').count(), 2)
+                self.assertEqual(card13.locator('table.law-tbl thead th[colspan="3"]').count(), 1)
+                self.assertGreaterEqual(card13.locator('table.law-tbl td mark').count(), 1)
+                self.assertIn('400만원', card13.inner_text())
+                # 표 안의 근거 법조문('법 제82조제2항제1호')도 팝업 링크로 연결되는지 확인
+                self.assertGreaterEqual(card13.locator('table.law-tbl td button.clause-ref[data-ref-ids="law-act-82"]').count(), 1)
+                # 390px 및 320px에서 넓은 별표 13 표를 펼쳐도 페이지 전체 가로 넘침이 없어야 함
+                for w in (390, 320):
+                    page.set_viewport_size({'width': w, 'height': 844})
+                    no_overflow = page.evaluate('document.documentElement.scrollWidth <= window.innerWidth')
+                    self.assertTrue(no_overflow, f'Page horizontal overflow on 별표 13 at {w}px')
 
                 self.assertEqual(errors, [])
                 browser.close()

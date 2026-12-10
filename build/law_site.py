@@ -20,6 +20,8 @@ def apply_law(data):
     data['law_meta'] = book['meta']
     data.setdefault('ref_assets', {}).update(book['ref_assets'])
     (BUILD / 'fig').mkdir(parents=True, exist_ok=True)
+    for stale in (BUILD / 'fig').glob('law-*.webp'):
+        stale.unlink()
     for src_img in (ROOT / 'fig').glob('law-*.webp'):
         copy2(src_img, BUILD / 'fig' / src_img.name)
     return data
